@@ -1,227 +1,6 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Escuela Generosa Ferreira · Educación Inicial y Primaria</title>
-<meta name="description" content="Escuela pública de nivel Inicial y Primario en La Arcilla, Sabana Iglesia, Santiago. Inclusiva, de inspiración cristiana y en jornada escolar extendida.">
-<link rel="icon" href="logo.webp" type="image/webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#1B4B8A;
-  --text:#1A2340;
-  --sun:#E3B032;
-  --leaf:#2F7A3B;
-  --coral:#B03A3A;
-  --paper:#F6F7FB;
-  --white:#fff;
-  --line:#D9DCEB;
-  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
-  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  --wrap:1120px;
-  --gutter:20px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-.skip{position:absolute;left:12px;top:-100px;z-index:50;background:var(--ink);color:var(--white);padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none}
-.skip:focus{top:12px}
-footer :focus-visible{outline-color:var(--sun)}
-body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.65;color:var(--text);background:var(--paper)}
-img,svg{max-width:100%}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
-h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;color:var(--ink);letter-spacing:-.01em}
-h1{font-weight:800;font-size:clamp(2.4rem,7vw,4.4rem)}
-h2{font-weight:800;font-size:clamp(1.9rem,4.4vw,2.9rem)}
-h3{font-weight:800;font-size:1.35rem}
-p{margin:0 0 1em;max-width:62ch}
-.section{padding:72px 0}
-.section + .section{padding-top:24px}
-.lead{font-size:1.2rem}
-
-/* Botones */
-.btn{display:inline-block;font-family:var(--display);font-weight:800;font-size:1.05rem;text-decoration:none;padding:14px 24px;border-radius:999px;border:3px solid var(--ink);background:var(--ink);color:var(--white);cursor:pointer;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.alt{background:transparent;color:var(--ink)}
-.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--text)}
-
-/* Cabecera */
-.top{position:sticky;top:0;z-index:20;background:rgba(246,247,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-weight:800;color:var(--ink);font-size:1.1rem;line-height:1.1}
-.logo{display:block;flex:none;width:54px;height:54px;border-radius:12px;object-fit:cover}
-.nav{display:flex;gap:14px;align-items:center}
-.nav a{text-decoration:none;font-weight:700}
-.nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
-.nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px;text-decoration-color:var(--sun)}
-.nav .btn{padding:9px 18px;font-size:.95rem}
-.menu{display:none}
-.nav .btn{white-space:nowrap}
-@media (max-width:1080px){
-  .nav{display:none}
-  .menu{display:block;position:relative}
-  .menu summary{list-style:none;cursor:pointer;font-family:var(--display);font-weight:800;color:var(--ink);padding:9px 18px;border:3px solid var(--ink);border-radius:999px}
-  .menu summary::-webkit-details-marker{display:none}
-  .menu nav{position:absolute;right:0;top:54px;background:var(--white);border:3px solid var(--ink);border-radius:20px;padding:12px;display:grid;gap:2px;min-width:210px}
-  .menu nav a{padding:10px 14px;text-decoration:none;font-weight:700;border-radius:10px}
-  .menu nav a:hover{background:var(--paper)}
-}
-
-/* Hero */
-.hero{padding:56px 0 72px}
-.hero .wrap{display:grid;gap:40px;align-items:center}
-.hero p.lead{margin:22px 0 30px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.crest{margin:0 auto;width:100%;max-width:520px}
-.crest img{display:block;width:100%;height:auto;border-radius:32px;box-shadow:0 0 0 6px var(--white),0 0 0 9px var(--sun)}
-@media (min-width:900px){
-  .hero .wrap{grid-template-columns:1.1fr .9fr;gap:56px}
-}
-
-/* Niveles */
-.levels{display:grid;gap:16px;margin-top:36px}
-.level{padding:34px 30px 38px;border-radius:28px 28px 28px 4px}
-.level h3{font-size:1.9rem;color:inherit;margin-bottom:6px}
-.level .age{font-weight:700;margin-bottom:18px}
-.level ul{margin:0;padding-left:1.2em}
-.level li{margin:6px 0}
-.level.inicial{background:var(--sun);color:var(--text)}
-.level.inicial h3{color:var(--text)}
-.level.primaria{background:var(--ink);color:var(--white);border-radius:28px 28px 4px 28px}
-.level.primaria h3{color:var(--white)}
-@media (min-width:760px){.levels{grid-template-columns:1fr 1fr}}
-
-/* Nosotros */
-.about{display:grid;gap:48px}
-.about-intro{display:grid;gap:20px}
-.mv{display:grid;gap:28px}
-.mv div{border-top:4px solid var(--ink);padding-top:16px}
-.mv div:nth-child(2){border-color:var(--sun)}
-.mv h3{margin-bottom:8px}
-.values{list-style:none;margin:0;padding:0;display:grid;gap:0 40px}
-.values li{padding:16px 0;border-bottom:1px solid var(--line)}
-.values b{font-family:var(--display);font-size:1.2rem;color:var(--ink);display:block}
-@media (min-width:760px){
-  .about-intro{grid-template-columns:1fr 1.2fr;gap:56px}
-  .mv{grid-template-columns:1fr 1fr}
-  .values{grid-template-columns:1fr 1fr}
-}
-
-.values.single{grid-template-columns:1fr}
-.quote{margin:28px 0 0;padding:4px 0 4px 20px;border-left:5px solid var(--sun);font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.4;color:var(--ink);max-width:36ch}
-.stats{margin:48px 0 0;display:grid;gap:20px}
-.stats div{border-top:4px solid var(--ink);padding-top:12px}
-.stats div:nth-child(2){border-color:var(--sun)}
-.stats div:nth-child(3){border-color:var(--leaf)}
-.stats dt{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1.1;color:var(--ink)}
-.stats dd{margin:4px 0 0}
-@media (min-width:760px){.stats{grid-template-columns:repeat(3,1fr);gap:32px}}
-
-/* Historia: marcas en la pared */
-.history{background:var(--white);border-radius:36px;padding:56px 0}
-.history .head{margin-bottom:40px}
-.history .head p{color:#4a4f78}
-.chart{position:relative;margin:0;padding:0 0 0 92px;list-style:none}
-.chart::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:48px;
-  background-color:var(--sun);border-left:4px solid var(--text);border-radius:4px;
-  background-image:
-    repeating-linear-gradient(to bottom,var(--text) 0 2px,transparent 2px 12px),
-    repeating-linear-gradient(to bottom,var(--text) 0 3px,transparent 3px 60px);
-  background-size:20px 100%,34px 100%;
-  background-repeat:no-repeat;
-  background-position:0 0,0 0;
-}
-.mark{position:relative;padding:0 0 52px}
-.mark:last-child{padding-bottom:0}
-.mark::before{content:"";position:absolute;left:-44px;top:.78rem;width:44px;height:4px;border-radius:2px;background:var(--coral);transform-origin:left}
-.mark:nth-child(2)::before{background:var(--leaf)}
-.mark:nth-child(3)::before{background:var(--ink)}
-.mark:nth-child(4)::before{background:var(--sun)}
-.mark .when{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--ink);line-height:1.2;margin:0 0 4px}
-.mark p{margin:0}
-.js .mark::before{transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.js .mark.in::before{transform:scaleX(1)}
-@media (prefers-reduced-motion:reduce){
-  .js .mark::before{transform:none;transition:none}
-  html{scroll-behavior:auto}
-  .btn{transition:none}
-}
-
-/* Admisiones */
-.admission{display:grid;gap:40px}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:22px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--white);font-family:var(--display);font-weight:800;font-size:1.3rem}
-.steps li:nth-child(2)::before{background:var(--leaf)}
-.steps li:nth-child(3)::before{background:var(--coral)}
-.steps li:nth-child(4)::before{background:var(--sun);color:var(--text)}
-.steps b{display:block;font-family:var(--display);font-size:1.2rem;color:var(--ink)}
-.form{background:var(--white);border:3px solid var(--ink);border-radius:28px;padding:28px}
-.form h3{margin-bottom:18px}
-.field{margin-bottom:16px}
-.field label{display:block;font-weight:700;margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;font:inherit;color:var(--text);padding:12px 14px;border:2px solid #6B7194;border-radius:12px;background:var(--paper)}
-.field input[aria-invalid="true"]{border-color:#B3261E}
-.req{font-weight:400;color:#4A4F78}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px var(--sun)}
-.form-note{margin:14px 0 0;font-size:.95rem;color:var(--leaf);font-weight:700;min-height:1.4em}
-@media (min-width:900px){.admission{grid-template-columns:1fr 1fr;gap:64px;align-items:start}}
-
-/* Ubicación */
-.place{display:grid;gap:28px}
-.map{border-radius:28px;overflow:hidden;background:#E3E8F6;border:3px solid var(--ink);aspect-ratio:4/3;min-height:300px}
-.map iframe{display:block;width:100%;height:100%;border:0}
-.facts{margin:0;display:grid;gap:18px}
-.facts dt{font-family:var(--display);font-weight:800;color:var(--ink);font-size:1.15rem}
-.facts dd{margin:2px 0 0}
-@media (min-width:900px){.place{grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}}
-
-/* Pie */
-footer{margin-top:72px;background:var(--ink);color:var(--white);padding:44px 0}
-footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
-footer .brand{color:var(--white)}
-footer small{display:block;max-width:44ch;opacity:.85}
-</style>
-</head>
-<body>
-<script>document.documentElement.classList.add('js')</script>
-<a class="skip" href="#inicio">Saltar al contenido</a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Escuela Generosa Ferreira, ir al inicio">
-      <img class="logo" src="logo.webp" alt="" width="48" height="48">
-      Escuela Generosa Ferreira
-    </a>
-    <nav class="nav" aria-label="Principal">
-      <a href="#niveles">Niveles</a>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#inclusion">Inclusión</a>
-      <a href="#historia">Historia</a>
-      <a href="#admisiones">Admisiones</a>
-      <a href="#ubicacion">Ubicación</a>
-      <a class="btn" href="#admisiones">Agendar visita</a>
-    </nav>
-    <details class="menu">
-      <summary>Menú</summary>
-      <nav aria-label="Principal móvil">
-        <a href="#niveles">Niveles</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#inclusion">Inclusión</a>
-        <a href="#historia">Historia</a>
-        <a href="#admisiones">Admisiones</a>
-        <a href="#ubicacion">Ubicación</a>
-      </nav>
-    </details>
-  </div>
-</header>
-
-<main id="inicio" tabindex="-1">
+---
+layout: default
+---
   <section class="hero">
     <div class="wrap">
       <div>
@@ -233,10 +12,34 @@ footer small{display:block;max-width:44ch;opacity:.85}
         </div>
       </div>
       <figure class="crest">
-        <img src="logo.webp" alt="Escudo de la Escuela Generosa Ferreira" width="1024" height="1024">
+        <img src="{{ '/logo.webp' | relative_url }}" alt="Escudo de la Escuela Generosa Ferreira" width="1024" height="1024">
       </figure>
     </div>
   </section>
+
+  {%- if site.posts.size > 0 %}
+  <section class="section" id="novedades">
+    <div class="wrap">
+      <div class="news-head">
+        <h2>Novedades</h2>
+        <a class="btn alt" href="{{ '/noticias/' | relative_url }}">Ver todas las noticias</a>
+      </div>
+      <ul class="news-list home">
+        {%- for post in site.posts limit:3 %}
+        {%- assign cat = post.categoria | default: 'Noticia' %}
+        <li class="news-item">
+          <p class="meta">
+            <span class="tag {{ cat | downcase }}">{{ cat }}</span>
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{% include fecha.html fecha=post.date %}</time>
+          </p>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          <p>{{ post.resumen | default: post.excerpt | strip_html | truncate: 160 | escape }}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+  {%- endif %}
 
   <section class="section" id="niveles">
     <div class="wrap">
@@ -414,52 +217,3 @@ footer small{display:block;max-width:44ch;opacity:.85}
       </div>
     </div>
   </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <a class="brand" href="#inicio">
-      <img class="logo" src="logo.webp" alt="" width="48" height="48">
-      Escuela Generosa Ferreira
-    </a>
-    <small>Vista previa con datos de la presentación del centro. Faltan las fotos, el teléfono, el correo, el horario y el año de fundación.</small>
-  </div>
-</footer>
-
-<script>
-(function(){
-  var marks=document.querySelectorAll('.mark');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-    },{threshold:.6});
-    // Se marcan de abajo hacia arriba, como crece un niño
-    Array.prototype.slice.call(marks).reverse().forEach(function(m,i){ m.style.transitionDelay=''; io.observe(m); });
-  } else {
-    marks.forEach(function(m){m.classList.add('in')});
-  }
-  var f=document.getElementById('visit'), note=document.getElementById('note');
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var bad=[f.nombre,f.telefono].filter(function(i){ return !i.value.trim(); });
-    [f.nombre,f.telefono].forEach(function(i){
-      if(bad.indexOf(i)>-1){ i.setAttribute('aria-invalid','true'); i.setAttribute('aria-describedby','note'); }
-      else { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }
-    });
-    if(bad.length){
-      note.style.color='#B3261E';
-      note.textContent=bad.length===2 ? 'Falta tu nombre y un teléfono para poder llamarte.' : (bad[0]===f.nombre ? 'Falta tu nombre.' : 'Falta un teléfono o WhatsApp para poder llamarte.');
-      bad[0].focus(); return;
-    }
-    note.style.color=''; note.textContent='Vista previa: en el sitio real, esta solicitud le llegaría a la directora.';
-  });
-  // Menú móvil: se cierra al elegir una sección o con Escape
-  var menu=document.querySelector('.menu');
-  if(menu){
-    menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ menu.open=false; }); });
-    menu.addEventListener('keydown',function(e){ if(e.key==='Escape'&&menu.open){ menu.open=false; menu.querySelector('summary').focus(); } });
-  }
-})();
-</script>
-</body>
-</html>

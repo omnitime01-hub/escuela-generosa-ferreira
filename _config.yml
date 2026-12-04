@@ -1,0 +1,23 @@
+title: Escuela Generosa Ferreira
+description: Escuela pública de nivel Inicial y Primario en La Arcilla, Sabana Iglesia, Santiago. Inclusiva, de inspiración cristiana y en jornada escolar extendida.
+lang: es
+
+# Dirección del sitio en GitHub Pages.
+# Si se conecta un dominio propio, cambiar url por ese dominio y dejar baseurl vacío ("").
+# En ese caso, cambiar también "output" en .pages.yml a /assets/noticias
+url: "https://omnitime01-hub.github.io"
+baseurl: "/escuela-generosa-ferreira"
+
+timezone: America/Santo_Domingo
+markdown: kramdown
+permalink: /noticias/:year/:month/:day/:title/
+
+exclude:
+  - README.md
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

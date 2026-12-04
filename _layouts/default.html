@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'es' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- assign inicio = '/' | relative_url %}
+<title>{% if page.title %}{{ page.title | escape }} · {{ site.title }}{% else %}{{ site.title }} · Educación Inicial y Primaria{% endif %}</title>
+<meta name="description" content="{{ page.resumen | default: page.description | default: site.description | strip_html | escape }}">
+<link rel="icon" href="{{ '/logo.webp' | relative_url }}" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/estilos.css' | relative_url }}">
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ inicio }}" aria-label="{{ site.title }}, ir al inicio">
+      <img class="logo" src="{{ '/logo.webp' | relative_url }}" alt="" width="48" height="48">
+      {{ site.title }}
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="{{ inicio }}#niveles">Niveles</a>
+      <a href="{{ inicio }}#nosotros">Nosotros</a>
+      <a href="{{ inicio }}#inclusion">Inclusión</a>
+      <a href="{{ inicio }}#historia">Historia</a>
+      <a href="{{ '/noticias/' | relative_url }}"{% if page.url contains '/noticias/' %} aria-current="page"{% endif %}>Noticias</a>
+      <a href="{{ inicio }}#ubicacion">Ubicación</a>
+      <a class="btn" href="{{ inicio }}#admisiones">Agendar visita</a>
+    </nav>
+    <details class="menu">
+      <summary>Menú</summary>
+      <nav aria-label="Principal móvil">
+        <a href="{{ inicio }}#niveles">Niveles</a>
+        <a href="{{ inicio }}#nosotros">Nosotros</a>
+        <a href="{{ inicio }}#inclusion">Inclusión</a>
+        <a href="{{ inicio }}#historia">Historia</a>
+        <a href="{{ '/noticias/' | relative_url }}"{% if page.url contains '/noticias/' %} aria-current="page"{% endif %}>Noticias</a>
+        <a href="{{ inicio }}#admisiones">Admisiones</a>
+        <a href="{{ inicio }}#ubicacion">Ubicación</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+{{ content }}
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="{{ inicio }}">
+      <img class="logo" src="{{ '/logo.webp' | relative_url }}" alt="" width="48" height="48">
+      {{ site.title }}
+    </a>
+    <small>Vista previa con datos de la presentación del centro. Faltan las fotos, el teléfono, el correo, el horario y el año de fundación.</small>
+  </div>
+</footer>
+
+<script src="{{ '/assets/js/sitio.js' | relative_url }}"></script>
+</body>
+</html>

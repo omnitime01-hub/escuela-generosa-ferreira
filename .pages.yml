@@ -1,0 +1,58 @@
+# Configuración de Pages CMS (https://app.pagescms.org)
+# Define el formulario con el que el personal de la escuela publica noticias.
+
+media:
+  input: assets/noticias
+  # Con un dominio propio (baseurl vacío en _config.yml), cambiar a: /assets/noticias
+  output: /escuela-generosa-ferreira/assets/noticias
+
+content:
+  - name: noticias
+    label: Noticias y avisos
+    type: collection
+    path: _posts
+    filename: '/{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, date, categoria]
+      primary: title
+      sort: [date, title]
+      search: [title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+        options:
+          maxlength: 120
+      - name: date
+        label: Fecha de publicación
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: categoria
+        label: Tipo de publicación
+        type: select
+        default: Noticia
+        options:
+          values: [Noticia, Aviso, Evento]
+      - name: resumen
+        label: Resumen (una o dos frases)
+        description: Aparece en la portada y en la lista de noticias.
+        type: text
+        options:
+          maxlength: 280
+      - name: imagen
+        label: Foto principal (opcional)
+        description: Solo fotos con autorización firmada de las familias.
+        type: image
+      - name: imagen_alt
+        label: Descripción de la foto
+        description: Qué se ve en la foto, para personas que usan lector de pantalla. Obligatoria si subes una foto.
+        type: string
+      - name: body
+        label: Texto
+        type: rich-text
