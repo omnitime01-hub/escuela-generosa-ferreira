@@ -37,6 +37,21 @@ Para corregir o borrar una noticia, se abre desde la misma lista.
 - Usar fotos de menos de 1 MB. Se pueden reducir en https://squoosh.app, que además borra la ubicación GPS que guardan algunos celulares.
 - En noticias conviene usar fotos horizontales.
 
+## Teléfono, WhatsApp, correo y horario
+
+Estos datos se cambian en `_config.yml`, en el bloque `contacto` (se puede editar desde GitHub con el lápiz). Lo que quede entre comillas vacías (`""`) no se muestra en el sitio.
+
+- `telefono`: como se lee, por ejemplo `"809-555-1234"`. Aparece en Ubicación y en el pie, y en el celular se puede tocar para llamar.
+- `whatsapp`: solo números, por ejemplo `"8095551234"`. Activa el botón verde flotante de WhatsApp.
+- `correo` y `horario`.
+- `formulario`: dirección de un formulario de [Formspree](https://formspree.io) (tiene un plan gratuito). Si está, las solicitudes de visita llegan por correo.
+
+El formulario "Agenda tu visita" envía por Formspree si hay `formulario`; si no, abre WhatsApp con el mensaje listo; si no hay WhatsApp, abre el correo. Si no hay ninguno de los tres, en su lugar se muestra un bloque que invita a visitar la escuela.
+
+`comienzos` es el texto de "Nuestros comienzos" en la Historia. Vacío, no se muestra.
+
+Los cambios en `_config.yml` tardan uno o dos minutos en verse en el sitio.
+
 ## Para quien mantiene el sitio
 
 - Sitio estático con Jekyll (el generador incluido en GitHub Pages).
@@ -44,5 +59,6 @@ Para corregir o borrar una noticia, se abre desde la misma lista.
 - `galeria/index.html`: lista de álbumes. Cada álbum es un archivo en `_galeria/` con su lista de fotos; las fotos están en `assets/galeria/`. La página de cada álbum y el visor de fotos están en `_layouts/album.html`, y el visor se maneja desde `assets/js/sitio.js`.
 - Plantillas en `_layouts/`, piezas reutilizables en `_includes/` (por ejemplo, las tarjetas de noticia y de álbum), estilos en `assets/css/estilos.css`, fotos de noticias en `assets/noticias/`.
 - `DESIGN.md`: colores, tipografía, espaciado y componentes del sitio. Los valores están como variables CSS al principio de `estilos.css`. Conviene usarlos en lugar de colores o medidas sueltas.
+- Al compartir un enlace en WhatsApp o Facebook se ve la foto de la noticia, la portada del álbum o, en las demás páginas, `assets/compartir.jpg` (1200 × 630). Los íconos son `favicon.png` y `apple-touch-icon.png`, sacados de `logo.webp`.
 - `.pages.yml`: formularios de Pages CMS (noticias y galería) y sus dos carpetas de fotos.
 - Si se conecta un dominio propio: en `_config.yml` cambiar `url` y dejar `baseurl: ""`, y en `.pages.yml` quitar `/escuela-generosa-ferreira` de los dos `output`. Las fotos ya publicadas guardan la ruta antigua, así que también hay que corregirla en `_posts/` y `_galeria/`.

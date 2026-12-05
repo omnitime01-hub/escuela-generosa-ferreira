@@ -5,9 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {%- assign inicio = '/' | relative_url %}
 <title>{% if page.title %}{{ page.title | escape }} · {{ site.title }}{% else %}{{ site.title }} · Educación Inicial y Primaria{% endif %}</title>
-<meta name="description" content="{{ page.resumen | default: page.descripcion | default: page.description | default: site.description | strip_html | escape }}">
+{%- include contacto.html %}
+{%- assign desc = page.resumen | default: page.descripcion | default: page.description | default: site.description | strip_html | strip_newlines | escape %}
+{%- if page.title %}{% assign titulo = page.title | append: ' · ' | append: site.title %}{% else %}{% assign titulo = site.title | append: ' · Educación Inicial y Primaria' %}{% endif %}
+{%- comment %} Imagen al compartir: la foto de la noticia, la portada del álbum o la imagen general {% endcomment %}
+{%- assign img = '/assets/compartir.jpg' | relative_url %}{% assign img_alt = 'Escudo y nombre de la Escuela Generosa Ferreira' %}
+{%- if page.imagen %}{% assign img = page.imagen %}{% assign img_alt = page.imagen_alt | default: page.title %}
+{%- elsif page.fotos and page.fotos.size > 0 %}{% assign img = page.fotos.first.imagen %}{% assign img_alt = page.fotos.first.alt | default: page.title %}{% endif %}
+{%- unless img contains '://' %}{% assign img = img | prepend: site.url %}{% endunless %}
+<meta name="description" content="{{ desc }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:locale" content="es_DO">
+<meta property="og:title" content="{{ titulo | escape }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ img }}">
+{%- if img contains 'compartir.jpg' %}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{%- endif %}
+<meta property="og:image:alt" content="{{ img_alt | escape }}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F2D57">
-<link rel="icon" href="{{ '/logo.webp' | relative_url }}" type="image/webp">
+<link rel="icon" href="{{ '/favicon.png' | relative_url }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
@@ -36,6 +59,7 @@
   <symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 3v18M7 8.5h10"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10z"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.45 1 1.1 1 1.85V16h5v-.25c0-.75.4-1.4 1-1.85A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5l1.2-4.1a8.5 8.5 0 1 1 3.1 3.1z"/><path d="M9 8.2c-.3 2.9 3.4 6.6 6.3 6.3l.9-1.4-2-1-.9.8a4.6 4.6 0 0 1-2.2-2.2l.8-.9-1-2z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
   <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><path d="M15 12v1"/></symbol>
@@ -89,7 +113,7 @@
 {{ content }}
 </main>
 
-<footer class="site-footer on-dark">
+<footer class="site-footer on-dark{% if c_wa != "" %} has-wa{% endif %}">
   <div class="meander" aria-hidden="true"></div>
   <div class="wrap footer-grid">
     <div>
@@ -119,14 +143,20 @@
       <h2>Contacto</h2>
       <ul>
         <li>Calle Los Maestros No. 1, La Arcilla, Sabana Iglesia, Santiago</li>
-        <li>Teléfono y WhatsApp: por confirmar</li>
-        <li>Correo: por confirmar</li>
+        {%- if c_horario != "" %}
+        <li>Horario: {{ c_horario }}</li>
+        {%- endif %}
+        {%- if c_tel != "" %}
+        <li><a href="{{ c_tel_href }}">Teléfono: {{ c_tel }}</a></li>
+        {%- endif %}
+        {%- if c_wa != "" %}
+        <li><a href="https://wa.me/{{ c_wa }}" target="_blank" rel="noopener">Escribir por WhatsApp</a></li>
+        {%- endif %}
+        {%- if c_correo != "" %}
+        <li><a href="mailto:{{ c_correo }}">{{ c_correo }}</a></li>
+        {%- endif %}
         <li><a href="https://maps.app.goo.gl/is8QzzNSZhRjQnQ76">Abrir en Google Maps</a></li>
       </ul>
-    </div>
-    <div class="f-col">
-      <h2>Sobre este sitio</h2>
-      <p>Vista previa con datos de la presentación del centro. Faltan las fotos, el teléfono, el correo, el horario y el año de fundación.</p>
     </div>
   </div>
   <div class="wrap f-bottom">
@@ -135,6 +165,9 @@
   </div>
 </footer>
 
+{%- if c_wa != "" %}
+<a class="wa-float" href="https://wa.me/{{ c_wa }}?text={{ 'Hola, les escribo desde el sitio web de la escuela.' | uri_escape }}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a la escuela"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
+{%- endif %}
 <script src="{{ '/assets/js/sitio.js' | relative_url }}"></script>
 </body>
 </html>

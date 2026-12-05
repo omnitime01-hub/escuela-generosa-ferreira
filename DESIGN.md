@@ -136,7 +136,13 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 **Visor de fotos.** Abre la foto completa sobre un fondo casi negro, con el nombre del álbum, la posición ("3 de 7"), el pie de foto y botones redondos de 48 px para cerrar, ir a la anterior y a la siguiente. Funciona con las flechas del teclado, con Inicio y Fin, con Escape y deslizando el dedo. Al cerrarlo, el foco vuelve a la miniatura de la última foto vista. Sin JavaScript, cada miniatura abre la foto sola. El fondo usa un valor propio (`rgba(12,18,38,.96)`), porque `::backdrop` no recibe las variables en algunos navegadores.
 
-**Pie.** Es azul oscuro, con la greca del escudo en oro y cuatro columnas.
+**Formulario de visita.** Debajo del botón van una línea que explica qué pasa al enviar y otra sobre el uso de los datos. Si envía por WhatsApp, el botón es verde (`--verde-700`) con el ícono de WhatsApp. Mientras envía, el botón queda desactivado y el aviso dice "Enviando…".
+
+**Botón flotante de WhatsApp.** Es una píldora verde (`--verde-700`, `--verde-800` al pasar el ratón) fija abajo a la derecha, con ícono y la palabra "WhatsApp". Solo aparece si hay número en `_config.yml`, y no se imprime.
+
+**Datos de contacto.** Solo se muestran los que existen; nunca "por confirmar". El teléfono y el correo son enlaces para llamar y escribir.
+
+**Pie.** Es azul oscuro, con la greca del escudo en oro y tres columnas: escudo, secciones y contacto.
 
 **Foco.** Es un anillo de 3 px, en `--vino-600` por defecto. Cambia según el fondo:
 
@@ -150,6 +156,7 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 - **Motivos del escudo:**
   - el ajedrezado azul, como textura de la portada y de las tarjetas sin foto;
   - la greca, en el pie.
+- **Imagen para compartir:** `assets/compartir.jpg`, 1200 × 630, fondo `--azul-900`, el escudo con marco oro, el nombre en blanco y una franja oro abajo.
 - **Fotos:** sin filtros. En noticias, horizontales en proporción 3:2 y con radio de 24 px. En la galería, recortadas en cuadrado en la cuadrícula y completas en el visor. Necesitan texto alternativo cuando aportan información; en la galería es obligatorio.
 - **Fotos de la galería:** JPG de 1600 px como máximo por el lado mayor, de menos de 1 MB y sin datos de ubicación. Solo con autorización firmada de las familias.
 - **Lo que no se usa:**

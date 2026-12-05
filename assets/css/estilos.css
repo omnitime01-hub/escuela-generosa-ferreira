@@ -22,6 +22,7 @@
   --oro-500:#E3B032;
   --oro-100:#FBF1D6;
   --verde-700:#2F7A3B;
+  --verde-800:#24602E;
   --verde-100:#E3F1E5;
   --vino-600:#B03A3A;
   --vino-100:#F8E5E3;
@@ -345,7 +346,7 @@ main:focus{outline:none}
 .facts > div:first-child .f-ico{top:0}
 .facts dt{font-size:var(--fs-small);font-weight:700;color:var(--text-muted)}
 .facts dd{margin:2px 0 0;font-weight:700;line-height:1.45}
-.facts dd.pending{font-weight:400;font-style:italic;color:var(--text-muted)}
+.facts dd a{color:var(--azul-700);text-underline-offset:3px}
 .f-ico{position:absolute;left:0;top:var(--s-4);display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-md);background:var(--azul-100);color:var(--azul-700)}
 @media (min-width:980px){.place{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
 
@@ -374,6 +375,13 @@ main:focus{outline:none}
 .form .btn{width:100%}
 .form-note{min-height:1.5em;margin:var(--s-4) 0 0;font-size:var(--fs-small);font-weight:700;color:var(--verde-700)}
 .form-note.is-error{color:var(--error)}
+.form-hint{margin:var(--s-3) 0 0;font-size:var(--fs-small);color:var(--text-muted)}
+.form-privacy{margin:var(--s-2) 0 0;padding-top:var(--s-4);border-top:1px solid var(--border);font-size:var(--fs-small);color:var(--text-muted)}
+.form-place{display:flex;gap:var(--s-3);margin:0 0 var(--s-6);font-weight:700}
+.form-place .icon{color:var(--azul-700)}
+.btn-wa{background:var(--verde-700);border-color:var(--verde-700)}
+.btn-wa:hover{background:var(--verde-800);border-color:var(--verde-800)}
+.btn:disabled{opacity:.6;cursor:wait}
 @media (min-width:980px){.admission{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-16);align-items:start}}
 
 /* ---------- Pie ---------- */
@@ -390,7 +398,15 @@ main:focus{outline:none}
 .site-footer .brand-sub{display:block;color:var(--azul-200)}
 .f-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-2) var(--s-6);padding-block:var(--s-6) var(--s-8);border-top:1px solid rgba(255,255,255,.15);font-size:var(--fs-small)}
 @media (min-width:760px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1081px){.footer-grid{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:var(--s-12)}}
+@media (min-width:1081px){.footer-grid{grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:var(--s-12)}}
+
+/* ---------- Botón flotante de WhatsApp ---------- */
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:45;display:inline-flex;align-items:center;gap:var(--s-2);min-height:52px;padding:10px 20px 10px 16px;border-radius:var(--r-pill);background:var(--verde-700);color:var(--white);font-family:var(--font-display);font-weight:700;font-size:1.0625rem;text-decoration:none;box-shadow:var(--shadow-pop);transition:background-color var(--t)}
+.wa-float .icon{width:26px;height:26px}
+.wa-float:hover{background:var(--verde-800)}
+.wa-float:focus-visible{outline:3px solid var(--oro-500);outline-offset:3px}
+.site-footer.has-wa .f-bottom{padding-bottom:96px}
+@media print{.wa-float{display:none}}
 
 /* ---------- Páginas de noticias ---------- */
 .page-head{padding-top:var(--s-6)}

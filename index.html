@@ -184,10 +184,13 @@ layout: default
             <h3 class="when">2021</h3>
             <p>La escuela es elegida para el Plan Piloto Nacional de Escuelas Inclusivas. Los docentes se capacitan durante dos años en <abbr title="Trastorno del Espectro Autista">TEA</abbr>, <abbr title="Discapacidad Intelectual">DI</abbr>, <abbr title="Diseño Universal para el Aprendizaje">DUA</abbr> y ajustes curriculares.</p>
           </li>
+          {%- assign comienzos = site.comienzos | strip %}
+          {%- if comienzos != "" %}
           <li class="mark">
             <h3 class="when">Nuestros comienzos</h3>
-            <p>Aquí se cuenta cómo nació la escuela: el año, quiénes la fundaron y con cuántos niños. [Por completar con la directora]</p>
+            <p>{{ comienzos }}</p>
           </li>
+          {%- endif %}
         </ol>
       </div>
     </div>
@@ -224,6 +227,7 @@ layout: default
   </section>
   {%- endif %}
 
+  {%- include contacto.html %}
   <section class="section" id="ubicacion">
     <div class="wrap">
       <header class="sec-head">
@@ -237,14 +241,24 @@ layout: default
         <div class="tile t-contact">
           <dl class="facts">
             <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>Dirección</dt><dd>Calle Los Maestros No. 1, barrio La Arcilla, Sabana Iglesia, Santiago</dd></div>
-            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>Horario</dt><dd>Jornada Escolar Extendida. Horario por confirmar.</dd></div>
+            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>Horario</dt><dd>Jornada Escolar Extendida.{% if c_horario != "" %} Horario: {{ c_horario }}{% assign ult = c_horario | slice: -1 %}{% unless ult == "." %}.{% endunless %}{% endif %}</dd></div>
             <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>Dirección del centro</dt><dd>Alexandra Tavares, directora</dd></div>
-            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>Teléfono y WhatsApp</dt><dd class="pending">Por confirmar</dd></div>
-            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>Correo</dt><dd class="pending">Por confirmar</dd></div>
+            {%- if c_tel != "" %}
+            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>{% if c_wa == c_tel_num %}Teléfono y WhatsApp{% else %}Teléfono{% endif %}</dt><dd><a href="{{ c_tel_href }}">{{ c_tel }}</a>{% if c_wa == c_tel_num %}<span class="dd-sep" aria-hidden="true"> · </span><a href="https://wa.me/{{ c_wa }}" target="_blank" rel="noopener">Escribir por WhatsApp</a>{% endif %}</dd></div>
+            {%- endif %}
+            {%- if c_wa != "" and c_wa != c_tel_num %}
+            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>WhatsApp</dt><dd><a href="https://wa.me/{{ c_wa }}" target="_blank" rel="noopener">Escribir por WhatsApp</a></dd></div>
+            {%- endif %}
+            {%- if c_correo != "" %}
+            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>Correo</dt><dd><a href="mailto:{{ c_correo }}">{{ c_correo }}</a></dd></div>
+            {%- endif %}
             <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg></span>Regional y distrito</dt><dd>Regional 08 Santiago, Distrito 02 Jánico. Código del centro 04141.</dd></div>
           </dl>
           <div class="cta-row">
-            <a class="btn" href="https://maps.app.goo.gl/is8QzzNSZhRjQnQ76">Abrir en Google Maps</a>
+            {%- if c_tel != "" %}
+            <a class="btn" href="{{ c_tel_href }}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Llamar a la escuela</a>
+            {%- endif %}
+            <a class="btn{% if c_tel != "" %} alt{% endif %}" href="https://maps.app.goo.gl/is8QzzNSZhRjQnQ76">Abrir en Google Maps</a>
             <a class="btn alt" href="#admisiones">Agendar una visita</a>
           </div>
         </div>
@@ -256,17 +270,17 @@ layout: default
     <div class="wrap admission">
       <div>
         <h2>Cómo inscribirse</h2>
-        <p class="sub">Pasos de ejemplo: la directora los confirma antes de publicar.</p>
         <ol class="steps">
           <li><div><b>Visita el centro</b>Conoce las aulas y conversa con la directora.</div></li>
-          <li><div><b>Completa la solicitud</b>Te la entregamos en la visita o la envías desde aquí.</div></li>
+          <li><div><b>Completa la solicitud</b>Te la entregamos en la visita{% if c_form != "" or c_wa != "" or c_correo != "" %} o la envías desde aquí{% endif %}.</div></li>
           <li><div><b>Entrega los documentos</b>Acta de nacimiento, récord de vacunas y calificaciones previas.</div></li>
           <li><div><b>Confirma la inscripción</b>Te avisamos la fecha de inicio y la lista de útiles.</div></li>
         </ol>
       </div>
-      <form class="form" id="visit" novalidate>
+      {%- if c_form != "" or c_wa != "" or c_correo != "" %}
+      <form class="form" id="visit" novalidate{% if c_form != "" %} action="{{ c_form }}" method="POST" data-envio="formulario"{% elsif c_wa != "" %} data-envio="whatsapp" data-whatsapp="{{ c_wa }}"{% else %} data-envio="correo" data-correo="{{ c_correo }}"{% endif %}>
         <h3>Agenda tu visita</h3>
-        <p class="form-intro">Déjanos tus datos y te llamamos para acordar el día.</p>
+        <p class="form-intro">Déjanos tus datos y te contactamos para acordar el día.</p>
         <div class="field">
           <label for="n">Tu nombre <span class="req">(obligatorio)</span></label>
           <input id="n" name="nombre" autocomplete="name" required>
@@ -287,8 +301,27 @@ layout: default
           <label for="m">¿Quieres contarnos algo?</label>
           <textarea id="m" name="mensaje" rows="3"></textarea>
         </div>
+        {%- if c_form != "" %}
+        <input type="hidden" name="_subject" value="Solicitud de visita desde el sitio web">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
         <button class="btn" type="submit">Solicitar visita</button>
+        {%- elsif c_wa != "" %}
+        <button class="btn btn-wa" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Enviar por WhatsApp</button>
+        <p class="form-hint">Se abrirá WhatsApp con tu mensaje listo. Solo tienes que pulsar Enviar.</p>
+        {%- else %}
+        <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Enviar por correo</button>
+        <p class="form-hint">Se abrirá tu correo con el mensaje listo. Solo tienes que pulsar Enviar.</p>
+        {%- endif %}
         <p class="form-note" id="note" role="status"></p>
+        <p class="form-privacy">Usamos tus datos solo para comunicarnos contigo sobre la visita.</p>
       </form>
+      {%- else %}
+      <div class="form">
+        <h3>Ven a conocernos</h3>
+        <p class="form-intro">Pasa por la dirección de la escuela en horario de clases. Te mostramos las aulas y conversas con la directora.</p>
+        <p class="form-place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Calle Los Maestros No. 1, barrio La Arcilla, Sabana Iglesia, Santiago</p>
+        <a class="btn" href="https://maps.app.goo.gl/is8QzzNSZhRjQnQ76">Cómo llegar</a>
+      </div>
+      {%- endif %}
     </div>
   </section>

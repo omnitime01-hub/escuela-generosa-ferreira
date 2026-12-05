@@ -1,0 +1,13 @@
+{%- comment -%}
+  Prepara los datos de contacto de _config.yml para usarlos en las páginas.
+  Lo que esté vacío queda como "" y no se muestra.
+{%- endcomment -%}
+{%- assign c_tel = site.contacto.telefono | strip -%}
+{%- assign c_tel_num = c_tel | remove: '-' | remove: ' ' | remove: '(' | remove: ')' | remove: '.' | remove: '+' -%}
+{%- if c_tel_num.size == 10 %}{% assign c_tel_num = c_tel_num | prepend: '1' %}{% endif -%}
+{%- assign c_tel_href = c_tel_num | prepend: 'tel:+' -%}
+{%- assign c_wa = site.contacto.whatsapp | strip | remove: '-' | remove: ' ' | remove: '(' | remove: ')' | remove: '.' | remove: '+' -%}
+{%- if c_wa.size == 10 %}{% assign c_wa = c_wa | prepend: '1' %}{% endif -%}
+{%- assign c_correo = site.contacto.correo | strip -%}
+{%- assign c_horario = site.contacto.horario | strip -%}
+{%- assign c_form = site.contacto.formulario | strip -%}

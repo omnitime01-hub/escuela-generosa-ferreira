@@ -9,12 +9,28 @@ url: "https://omnitime01-hub.github.io"
 baseurl: "/escuela-generosa-ferreira"
 
 timezone: America/Santo_Domingo
+
+# Datos de contacto. Lo que quede vacío ("") no se muestra en el sitio.
+contacto:
+  telefono: "809-587-1519"     # Como se lee. Ejemplo: "809-555-1234"
+  whatsapp: "8095871519"       # Solo números. Ejemplo: "8095551234"
+  correo: "es.generosaferreira@gmail.com"
+  horario: "7:30 a. m. a 4:00 p. m."   # Ejemplo: "8:00 a. m. a 4:00 p. m."
+  # Formulario de visitas. Si se crea una cuenta gratuita en formspree.io, pegar aquí la
+  # dirección del formulario (ejemplo: "https://formspree.io/f/abcdwxyz") y las solicitudes
+  # llegarán por correo. Si queda vacío, el formulario envía por WhatsApp o, si no hay, por correo.
+  formulario: ""
+
+# Texto de "Nuestros comienzos" en la Historia. Vacío: no se muestra.
+comienzos: ""
 markdown: kramdown
 permalink: /noticias/:year/:month/:day/:title/
 
 exclude:
   - README.md
   - DESIGN.md
+  - guia-personal.html
+  - Guia-sitio-web-Escuela-Generosa-Ferreira.pdf
 
 # Galería: cada álbum es un archivo en _galeria/ (se crean desde Pages CMS).
 collections:

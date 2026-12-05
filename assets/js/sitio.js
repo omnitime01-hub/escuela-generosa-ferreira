@@ -28,7 +28,32 @@
         bad[0].focus(); return;
       }
       note.classList.remove('is-error');
-      note.textContent='Vista previa: en el sitio real, esta solicitud le llegaría a la directora.';
+      var envio=f.getAttribute('data-envio'), boton=f.querySelector('[type=submit]');
+      var texto='Hola, quisiera agendar una visita a la escuela.\nNombre: '+f.nombre.value.trim()+
+        '\nTeléfono: '+f.telefono.value.trim()+'\nNivel de interés: '+f.nivel.value+
+        (f.mensaje.value.trim() ? '\nMensaje: '+f.mensaje.value.trim() : '');
+      if(envio==='whatsapp'){
+        var url='https://wa.me/'+f.getAttribute('data-whatsapp')+'?text='+encodeURIComponent(texto);
+        var w=window.open(url,'_blank');
+        if(w){ w.opener=null; } else { location.href=url; }
+        note.textContent='Abrimos WhatsApp con tu mensaje. Si no se abrió, vuelve a pulsar el botón.';
+      } else if(envio==='correo'){
+        location.href='mailto:'+f.getAttribute('data-correo')+'?subject='+encodeURIComponent('Solicitud de visita')+'&body='+encodeURIComponent(texto);
+        note.textContent='Abrimos tu correo con el mensaje listo. Solo falta pulsar Enviar.';
+      } else if(envio==='formulario'){
+        boton.disabled=true; note.textContent='Enviando…';
+        fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
+          .then(function(r){
+            if(!r.ok) throw new Error(r.status);
+            f.reset();
+            note.textContent='¡Gracias! Recibimos tu solicitud. Te llamaremos pronto para acordar el día.';
+          })
+          .catch(function(){
+            note.classList.add('is-error');
+            note.textContent='No pudimos enviar la solicitud. Revisa tu conexión e inténtalo otra vez.';
+          })
+          .then(function(){ boton.disabled=false; });
+      }
     });
   }
 
