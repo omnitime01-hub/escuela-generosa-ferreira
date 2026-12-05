@@ -334,6 +334,10 @@ main:focus{outline:none}
 @media (max-width:560px){.chart{--ruler:32px;--reach:28px}}
 
 /* ---------- Ubicación ---------- */
+.aerial{position:relative;margin:0 0 var(--s-4);overflow:hidden;border-radius:var(--r-xl);background:var(--n-100)}
+.aerial img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 55%}
+.aerial figcaption{position:absolute;left:var(--s-4);bottom:var(--s-4);padding:8px 16px;border-radius:var(--r-pill);background:var(--white);font-family:var(--font-display);font-weight:700;color:var(--azul-900);box-shadow:var(--shadow-pop)}
+@media (min-width:760px){.aerial img{aspect-ratio:21/9}}
 .place{display:grid;gap:var(--s-4)}
 .map{min-height:360px;overflow:hidden;background:var(--n-100);border:1px solid var(--border);border-radius:var(--r-xl)}
 .map iframe{display:block;width:100%;height:100%;min-height:360px;border:0}

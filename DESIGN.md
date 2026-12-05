@@ -142,7 +142,7 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 **Datos de contacto.** Solo se muestran los que existen; nunca "por confirmar". El teléfono y el correo son enlaces para llamar y escribir.
 
-**Foto de la portada.** Ocupa el bloque a la derecha del título: la entrada de la escuela recortada para llenar el bloque, con una etiqueta blanca abajo a la izquierda con el escudo en un círculo y el texto "Te damos la bienvenida". En la portada solo van fotos sin niños.
+**Foto de la portada.** Ocupa el bloque a la derecha del título: la entrada de la escuela recortada para llenar el bloque, con una etiqueta blanca abajo a la izquierda con el escudo en un círculo y el texto "Te damos la bienvenida". En la portada solo van fotos sin niños. En "Dónde estamos", una vista aérea de la escuela ocupa todo el ancho (21:9 en pantallas grandes y 16:10 en el celular), con una etiqueta blanca igual.
 
 **Página para familias.** Una cuadrícula de bloques blancos con borde, uno por tema, cada uno con su ícono en un cuadro `--azul-100`. El bloque "¿Tienes dudas?" va en `--azul-100` con el ícono en blanco. Los temas sin datos no se muestran.
 
