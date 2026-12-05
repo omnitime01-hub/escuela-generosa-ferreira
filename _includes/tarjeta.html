@@ -1,0 +1,29 @@
+{%- comment -%}
+  Tarjeta de noticia. Parámetros: post (la entrada) y nivel (h2 o h3; por defecto h3).
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- assign cat = p.categoria | default: 'Noticia' -%}
+{%- assign tipo = cat | downcase -%}
+{%- assign h = include.nivel | default: 'h3' -%}
+{%- case tipo -%}
+  {%- when 'aviso' -%}{%- assign icono = 'i-bell' -%}
+  {%- when 'evento' -%}{%- assign icono = 'i-calendar' -%}
+  {%- else -%}{%- assign icono = 'i-news' -%}
+{%- endcase %}
+<li class="post-card {{ tipo }}">
+  <div class="visual" aria-hidden="true">
+    {%- if p.imagen %}
+    <img src="{{ p.imagen }}" alt="" loading="lazy">
+    {%- else %}
+    <span class="badge"><svg class="icon"><use href="#{{ icono }}"/></svg></span>
+    {%- endif %}
+  </div>
+  <div class="body">
+    <p class="meta">
+      <span class="tag {{ tipo }}">{{ cat }}</span>
+      <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{% include fecha.html fecha=p.date %}</time>
+    </p>
+    <{{ h }}><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></{{ h }}>
+    <p>{{ p.resumen | default: p.excerpt | strip_html | truncate: 180 | escape }}</p>
+  </div>
+</li>

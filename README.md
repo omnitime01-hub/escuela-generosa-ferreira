@@ -29,6 +29,7 @@ Para corregir o borrar una noticia, se abre desde la misma lista.
 
 - Sitio estático con Jekyll (el generador incluido en GitHub Pages).
 - `index.html`: portada. `noticias/index.html`: lista de noticias. Las noticias están en `_posts/`.
-- Plantillas en `_layouts/`, estilos en `assets/css/estilos.css`, fotos de noticias en `assets/noticias/`.
+- Plantillas en `_layouts/`, piezas reutilizables en `_includes/` (por ejemplo, la tarjeta de noticia), estilos en `assets/css/estilos.css`, fotos de noticias en `assets/noticias/`.
+- `DESIGN.md`: colores, tipografía, espaciado y componentes del sitio. Los valores están como variables CSS al principio de `estilos.css`. Conviene usarlos en lugar de colores o medidas sueltas.
 - `.pages.yml`: formulario de Pages CMS.
 - Si se conecta un dominio propio: en `_config.yml` cambiar `url` y dejar `baseurl: ""`, y en `.pages.yml` cambiar `output` a `/assets/noticias`.

@@ -23,18 +23,20 @@
         else { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }
       });
       if(bad.length){
-        note.style.color='#B3261E';
+        note.classList.add('is-error');
         note.textContent=bad.length===2 ? 'Falta tu nombre y un teléfono para poder llamarte.' : (bad[0]===f.nombre ? 'Falta tu nombre.' : 'Falta un teléfono o WhatsApp para poder llamarte.');
         bad[0].focus(); return;
       }
-      note.style.color=''; note.textContent='Vista previa: en el sitio real, esta solicitud le llegaría a la directora.';
+      note.classList.remove('is-error');
+      note.textContent='Vista previa: en el sitio real, esta solicitud le llegaría a la directora.';
     });
   }
 
-  // Menú móvil: se cierra al elegir una sección o con Escape
+  // Menú móvil: se cierra al elegir una sección, con Escape o al tocar fuera
   var menu=document.querySelector('.menu');
   if(menu){
     menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ menu.open=false; }); });
     menu.addEventListener('keydown',function(e){ if(e.key==='Escape'&&menu.open){ menu.open=false; menu.querySelector('summary').focus(); } });
+    document.addEventListener('click',function(e){ if(menu.open&&!menu.contains(e.target)){ menu.open=false; } });
   }
 })();

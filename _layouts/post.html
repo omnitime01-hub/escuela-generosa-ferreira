@@ -2,22 +2,31 @@
 layout: default
 ---
 {%- assign cat = page.categoria | default: 'Noticia' -%}
-<article class="section">
-  <div class="wrap post">
-    <a class="back" href="{{ '/noticias/' | relative_url }}">Todas las noticias</a>
-    <p class="meta">
-      <span class="tag {{ cat | downcase }}">{{ cat }}</span>
-      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include fecha.html fecha=page.date %}</time>
-    </p>
-    <h1>{{ page.title | escape }}</h1>
-    {%- if page.resumen %}
-    <p class="lead">{{ page.resumen | escape }}</p>
-    {%- endif %}
-    {%- if page.imagen %}
-    <figure><img src="{{ page.imagen }}" alt="{{ page.imagen_alt | default: '' | escape }}"></figure>
-    {%- endif %}
-    <div class="post-body">
-      {{ content }}
+{%- assign tipo = cat | downcase -%}
+<article class="post-page">
+  <div class="wrap">
+    <a class="back" href="{{ '/noticias/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>Todas las noticias</a>
+    <header class="post-head {{ tipo }}">
+      <p class="meta">
+        <span class="tag {{ tipo }}">{{ cat }}</span>
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include fecha.html fecha=page.date %}</time>
+      </p>
+      <h1>{{ page.title | escape }}</h1>
+      {%- if page.resumen %}
+      <p class="lead">{{ page.resumen | escape }}</p>
+      {%- endif %}
+    </header>
+    <div class="post">
+      {%- if page.imagen %}
+      <figure><img src="{{ page.imagen }}" alt="{{ page.imagen_alt | default: '' | escape }}"></figure>
+      {%- endif %}
+      <div class="post-body">
+        {{ content }}
+      </div>
+      <footer class="post-foot">
+        <a class="btn alt" href="{{ '/noticias/' | relative_url }}">Ver todas las noticias</a>
+        <a class="btn" href="{{ '/' | relative_url }}#admisiones">Agendar una visita</a>
+      </footer>
     </div>
   </div>
 </article>

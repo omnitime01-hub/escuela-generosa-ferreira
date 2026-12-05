@@ -1,0 +1,154 @@
+# Sistema de diseño de la Escuela Generosa Ferreira
+
+Este documento reúne las decisiones visuales del sitio. Los valores están como variables CSS en el bloque `:root` de `assets/css/estilos.css`. Las páginas usan esos nombres, nunca valores sueltos.
+
+**Dirección.** El sitio busca verse moderno, ordenado y cálido. Usa bloques de distintos tamaños (al estilo *bento*), tipografía grande y los colores del escudo. Lo llamativo se concentra en la portada. El resto del sitio es sereno y fácil de leer.
+
+**De dónde sale.** La dirección parte de tres fuentes:
+
+- el escudo;
+- los colores y tipografías que el sitio ya tenía;
+- las pautas de accesibilidad.
+
+No se comparó con sitios reales de otras escuelas, porque UXKIN no está conectado.
+
+## Color
+
+| Variable | Valor | Uso |
+|---|---|---|
+| `--n-900` | `#121A33` | Texto principal |
+| `--n-700` | `#3A4360` | Texto secundario y metadatos |
+| `--n-500` | `#6B7194` | Bordes de los campos del formulario. No se usa para texto. |
+| `--n-200` | `#DCE1EE` | Bordes y divisores |
+| `--n-100` | `#EEF1F8` | Fondos hundidos y fondo del menú al pasar el ratón |
+| `--n-50` | `#F7F8FC` | Fondo de página |
+| `--white` | `#FFFFFF` | Tarjetas y superficies |
+| `--azul-900` | `#0F2D57` | Bloque principal de la portada, banda de inclusión y pie |
+| `--azul-800` | `#163C70` | Superficies sobre fondo azul oscuro |
+| `--azul-700` | `#1B4B8A` | **Primario**: botones, enlaces y títulos |
+| `--azul-500` | `#4E7DBE` | Solo decorativo, para el ajedrezado del escudo |
+| `--azul-200` | `#C9D6EA` | Texto secundario sobre azul oscuro |
+| `--azul-100` | `#E3ECF8` | Banda de admisiones, chips y estado activo |
+| `--oro-600` | `#D4A02A` | Botón de acento al pasar el ratón |
+| `--oro-500` | `#E3B032` | **Acento**: cifras, acción principal sobre fondo oscuro y foco sobre fondo oscuro |
+| `--oro-100` | `#FBF1D6` | Superficie cálida (Inicial y Visión) |
+| `--verde-700` | `#2F7A3B` | Inclusión, eventos y mensajes de éxito |
+| `--verde-100` | `#E3F1E5` | Fondo de los eventos |
+| `--vino-600` | `#B03A3A` | Anillo de foco y avisos |
+| `--vino-100` | `#F8E5E3` | Fondo de los avisos |
+| `--error` | `#B3261E` | Errores del formulario |
+| `--pergamino` | `#E0D7C4` | Fondo del escudo |
+
+**Contraste comprobado (WCAG 2.1 AA).**
+
+| Combinación | Contraste |
+|---|---|
+| `--n-900` sobre `--n-50` | 16:1 |
+| `--n-700` sobre blanco | 9,8:1 |
+| `--azul-700` sobre blanco | 8,7:1 |
+| Blanco sobre `--azul-900` | 13,7:1 |
+| `--azul-200` sobre `--azul-900` | 9,3:1 |
+| `--oro-500` sobre `--azul-900` | 6,9:1 |
+| `--n-900` sobre `--oro-500` | 8,6:1 |
+| Blanco sobre `--verde-700` | 5,3:1 |
+| Blanco sobre `--vino-600` | 6:1 |
+
+**Combinaciones que no se usan:**
+
+- `--azul-700` sobre `--oro-500` en texto normal (4,3:1);
+- `--n-500` como color de texto.
+
+El sitio no tiene modo oscuro.
+
+## Tipografía
+
+- **Títulos:** Bricolage Grotesque, pesos 700 y 800, con interletrado algo cerrado en los tamaños grandes.
+- **Texto:** Atkinson Hyperlegible, pesos 400 y 700. Se diseñó para personas con baja visión, lo que encaja con una escuela inclusiva.
+
+| Variable | Tamaño | Interlineado | Uso |
+|---|---|---|---|
+| `--fs-display` | 36 a 72 px | 1,02 | Título de la portada |
+| `--fs-h1` | 36 a 56 px | 1,05 | Título de las páginas internas |
+| `--fs-h2` | 32 a 48 px | 1,05 | Títulos de sección |
+| `--fs-h3` | 24 px | 1,15 | Títulos de bloque |
+| `--fs-h4` | 20 px | 1,2 | Nombres de valores, servicios y datos |
+| `--fs-lead` | 20 px | 1,55 | Entradillas |
+| `--fs-body` | 17 px | 1,65 | Texto |
+| `--fs-small` | 15 px | 1,5 | Metadatos y notas |
+| `--fs-stat` | 44 a 64 px | 1 | Cifras destacadas |
+
+Las líneas de texto no pasan de unos 62 caracteres.
+
+## Espaciado
+
+- **Escala:** múltiplos de 4 px, de `--s-1` (4 px) a `--s-24` (96 px).
+- **Secciones:** el relleno vertical (`--section`) va de 64 px en celular a 96 px en escritorio.
+- **Contenido:** ancho máximo `--wrap` de 1200 px y márgenes laterales `--gutter` de 20 a 32 px.
+- **Bloques de un mismo grupo:** 16 px de separación.
+
+## Forma y profundidad
+
+- **Radios:**
+  - `--r-sm` 8 px
+  - `--r-md` 16 px
+  - `--r-lg` 24 px
+  - `--r-xl` 32 px
+  - `--r-pill` 999 px
+- **Sombra:** hay una sola, `--shadow-pop`, y solo la usan el menú desplegable y la tarjeta del formulario. Todo lo demás se separa con el color de fondo o con un borde de 1 px.
+
+## Componentes
+
+**Botones.** Tienen forma de píldora y una altura mínima de 48 px (44 px en la cabecera).
+
+- **Primario:** azul.
+- **Secundario:** borde azul.
+- **Acento:** oro, para la acción principal sobre fondo oscuro.
+- **Claro y fantasma:** para fondos oscuros.
+
+Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. Desactivados, quedan al 50 % de opacidad.
+
+**Enlaces.** Van subrayados dentro del texto, en `--azul-700`.
+
+**Campos del formulario:**
+
+- borde de 2 px en `--n-500` y radio de 16 px;
+- etiqueta visible encima;
+- "(obligatorio)" escrito en el texto de la etiqueta;
+- en caso de error, borde `--error` y un mensaje escrito.
+
+**Bloques.** Tienen radio de 32 px, un relleno de 24 a 48 px y un fondo de color plano según su función. Dos bloques vecinos nunca tienen el mismo fondo y el mismo tamaño.
+
+**Cabecera.** Es blanca y queda fija arriba. Lleva el escudo, el nombre y un subtítulo. Por debajo de 1120 px, la navegación pasa a un menú desplegable.
+
+**Encabezado de sección.** El título va a la izquierda y la entradilla a la derecha. No se usan antetítulos en mayúsculas.
+
+**Tarjetas de noticia.** Muestran la foto. Si no hay foto, muestran un panel con el ajedrezado del escudo, teñido según la categoría:
+
+- Noticia: azul.
+- Aviso: vino.
+- Evento: verde.
+
+**Pie.** Es azul oscuro, con la greca del escudo en oro y cuatro columnas.
+
+**Foco.** Es un anillo de 3 px, en `--vino-600` por defecto. Cambia según el fondo:
+
+- sobre azul oscuro: `--oro-500`;
+- sobre verde: blanco;
+- sobre oro: `--azul-900`.
+
+## Imágenes e iconos
+
+- **Iconos:** un solo juego propio, dibujado con trazo (24 px, trazo de 2 y puntas redondeadas). Está en un sprite SVG dentro de la plantilla. Siempre acompañan a un texto y se ocultan a los lectores de pantalla.
+- **Motivos del escudo:**
+  - el ajedrezado azul, como textura de la portada y de las tarjetas sin foto;
+  - la greca, en el pie.
+- **Fotos:** horizontales en proporción 3:2, con radio de 24 px y sin filtros. Necesitan texto alternativo cuando aportan información.
+- **Lo que no se usa:**
+  - degradados en los textos;
+  - efectos de vidrio;
+  - emojis como iconos;
+  - sombras en todas las tarjetas.
+
+## Movimiento
+
+Hay un solo movimiento orquestado: las marcas de la regla de "Nuestra historia" se dibujan al llegar a la sección. Fuera de eso, solo hay transiciones de 0,2 s al pasar el ratón. Con `prefers-reduced-motion` activado, nada se mueve.

@@ -5,30 +5,19 @@ description: Novedades, avisos para las familias y eventos de la Escuela Generos
 ---
 <section class="page-head">
   <div class="wrap">
-    <h1>Noticias y avisos</h1>
-    <p class="lead" style="margin-top:16px">Lo que pasa en la escuela: novedades, avisos para las familias y eventos.</p>
+    <div class="tile tile-brand page-intro">
+      <h1>Noticias y avisos</h1>
+      <p class="lead">Lo que pasa en la escuela: novedades, avisos para las familias y eventos.</p>
+    </div>
   </div>
 </section>
 
-<section class="news-full">
+<section class="section">
   <div class="wrap">
     {%- if site.posts.size > 0 %}
-    <ul class="news-list">
+    <ul class="cards">
       {%- for post in site.posts %}
-      {%- assign cat = post.categoria | default: 'Noticia' %}
-      <li class="news-item{% if post.imagen %} has-img{% endif %}">
-        {%- if post.imagen %}
-        <img src="{{ post.imagen }}" alt="" loading="lazy">
-        {%- endif %}
-        <div>
-          <p class="meta">
-            <span class="tag {{ cat | downcase }}">{{ cat }}</span>
-            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{% include fecha.html fecha=post.date %}</time>
-          </p>
-          <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
-          <p>{{ post.resumen | default: post.excerpt | strip_html | truncate: 200 | escape }}</p>
-        </div>
-      </li>
+      {% include tarjeta.html post=post nivel="h2" %}
       {%- endfor %}
     </ul>
     {%- else %}

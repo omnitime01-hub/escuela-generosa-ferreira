@@ -6,21 +6,56 @@
 {%- assign inicio = '/' | relative_url %}
 <title>{% if page.title %}{{ page.title | escape }} · {{ site.title }}{% else %}{{ site.title }} · Educación Inicial y Primaria{% endif %}</title>
 <meta name="description" content="{{ page.resumen | default: page.description | default: site.description | strip_html | escape }}">
+<meta name="theme-color" content="#0F2D57">
 <link rel="icon" href="{{ '/logo.webp' | relative_url }}" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/css/estilos.css' | relative_url }}">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M3 10l9-6 9 6z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5a4.5 4.5 0 0 1 4.5 4.5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 3v18M7 8.5h10"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.45 1 1.1 1 1.85V16h5v-.25c0-.75.4-1.4 1-1.85A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><path d="M15 12v1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="16" rx="2"/><path d="M17 8h2.5A1.5 1.5 0 0 1 21 9.5V18a2 2 0 0 1-2 2h-2"/><path d="M7 8h6M7 12h6M7 16h4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
+</svg>
+
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{{ inicio }}" aria-label="{{ site.title }}, ir al inicio">
+    <a class="brand" href="{{ inicio }}">
       <img class="logo" src="{{ '/logo.webp' | relative_url }}" alt="" width="48" height="48">
-      {{ site.title }}
+      <span class="brand-text">
+        <span class="brand-name">{{ site.title }}</span>
+        <span class="brand-sub">Inicial y Primaria en Sabana Iglesia</span>
+      </span>
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="{{ inicio }}#niveles">Niveles</a>
@@ -32,15 +67,15 @@
       <a class="btn" href="{{ inicio }}#admisiones">Agendar visita</a>
     </nav>
     <details class="menu">
-      <summary>Menú</summary>
+      <summary><svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>Menú</summary>
       <nav aria-label="Principal móvil">
         <a href="{{ inicio }}#niveles">Niveles</a>
         <a href="{{ inicio }}#nosotros">Nosotros</a>
         <a href="{{ inicio }}#inclusion">Inclusión</a>
         <a href="{{ inicio }}#historia">Historia</a>
         <a href="{{ '/noticias/' | relative_url }}"{% if page.url contains '/noticias/' %} aria-current="page"{% endif %}>Noticias</a>
-        <a href="{{ inicio }}#admisiones">Admisiones</a>
         <a href="{{ inicio }}#ubicacion">Ubicación</a>
+        <a class="btn" href="{{ inicio }}#admisiones">Agendar visita</a>
       </nav>
     </details>
   </div>
@@ -50,13 +85,48 @@
 {{ content }}
 </main>
 
-<footer>
-  <div class="wrap">
-    <a class="brand" href="{{ inicio }}">
-      <img class="logo" src="{{ '/logo.webp' | relative_url }}" alt="" width="48" height="48">
-      {{ site.title }}
-    </a>
-    <small>Vista previa con datos de la presentación del centro. Faltan las fotos, el teléfono, el correo, el horario y el año de fundación.</small>
+<footer class="site-footer on-dark">
+  <div class="meander" aria-hidden="true"></div>
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="{{ inicio }}">
+        <img class="logo" src="{{ '/logo.webp' | relative_url }}" alt="" width="48" height="48">
+        <span class="brand-text">
+          <span class="brand-name">{{ site.title }}</span>
+          <span class="brand-sub">Inicial y Primaria en Sabana Iglesia</span>
+        </span>
+      </a>
+      <p>{{ site.description }}</p>
+    </div>
+    <nav class="f-col" aria-labelledby="pie-secciones">
+      <h2 id="pie-secciones">Secciones</h2>
+      <ul>
+        <li><a href="{{ inicio }}#niveles">Niveles</a></li>
+        <li><a href="{{ inicio }}#nosotros">Nosotros</a></li>
+        <li><a href="{{ inicio }}#inclusion">Inclusión</a></li>
+        <li><a href="{{ inicio }}#historia">Historia</a></li>
+        <li><a href="{{ '/noticias/' | relative_url }}">Noticias</a></li>
+        <li><a href="{{ inicio }}#ubicacion">Ubicación</a></li>
+        <li><a href="{{ inicio }}#admisiones">Admisiones</a></li>
+      </ul>
+    </nav>
+    <div class="f-col">
+      <h2>Contacto</h2>
+      <ul>
+        <li>Calle Los Maestros No. 1, La Arcilla, Sabana Iglesia, Santiago</li>
+        <li>Teléfono y WhatsApp: por confirmar</li>
+        <li>Correo: por confirmar</li>
+        <li><a href="https://maps.app.goo.gl/is8QzzNSZhRjQnQ76">Abrir en Google Maps</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h2>Sobre este sitio</h2>
+      <p>Vista previa con datos de la presentación del centro. Faltan las fotos, el teléfono, el correo, el horario y el año de fundación.</p>
+    </div>
+  </div>
+  <div class="wrap f-bottom">
+    <p>© {{ site.time | date: '%Y' }} {{ site.title }}</p>
+    <p>Regional 08 Santiago, Distrito 02 Jánico. Código del centro 04141.</p>
   </div>
 </footer>
 
