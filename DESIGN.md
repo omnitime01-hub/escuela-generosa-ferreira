@@ -23,7 +23,7 @@ No se comparó con sitios reales de otras escuelas, porque UXKIN no está conect
 | `--n-100` | `#EEF1F8` | Fondos hundidos y fondo del menú al pasar el ratón |
 | `--n-50` | `#F7F8FC` | Fondo de página |
 | `--white` | `#FFFFFF` | Tarjetas y superficies |
-| `--azul-900` | `#0F2D57` | Bloque principal de la portada, banda de inclusión y pie |
+| `--azul-900` | `#0F2D57` | Bloque principal de la portada, banda de inclusión, pie y etiquetas de los álbumes |
 | `--azul-800` | `#163C70` | Superficies sobre fondo azul oscuro |
 | `--azul-700` | `#1B4B8A` | **Primario**: botones, enlaces y títulos |
 | `--azul-500` | `#4E7DBE` | Solo decorativo, para el ajedrezado del escudo |
@@ -118,7 +118,7 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 **Bloques.** Tienen radio de 32 px, un relleno de 24 a 48 px y un fondo de color plano según su función. Dos bloques vecinos nunca tienen el mismo fondo y el mismo tamaño.
 
-**Cabecera.** Es blanca y queda fija arriba. Lleva el escudo, el nombre y un subtítulo. Por debajo de 1120 px, la navegación pasa a un menú desplegable.
+**Cabecera.** Es blanca y queda fija arriba. Lleva el escudo, el nombre y un subtítulo. Por debajo de 1180 px, la navegación pasa a un menú desplegable.
 
 **Encabezado de sección.** El título va a la izquierda y la entradilla a la derecha. No se usan antetítulos en mayúsculas.
 
@@ -127,6 +127,14 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 - Noticia: azul.
 - Aviso: vino.
 - Evento: verde.
+
+**Tarjetas de álbum.** Son la misma tarjeta de noticia. La portada es un collage: la primera foto grande y dos más a la derecha (si el álbum tiene al menos tres). Debajo van el número de fotos, el mes y el año, el nombre y la descripción.
+
+**Mosaico de la portada.** Muestra la portada de hasta cinco álbumes, del más reciente al más antiguo; si hay menos de cinco álbumes, se completa con otras fotos de esos álbumes. El primero ocupa un bloque grande. Cada portada lleva el nombre del álbum en una etiqueta `--azul-900` con texto blanco. Las fotos de relleno no tienen etiqueta y los lectores de pantalla las saltan.
+
+**Cuadrícula de fotos.** Es la página de cada álbum. Las fotos van recortadas en cuadrado, con radio de 16 px y 12 px de separación: dos columnas en celular, tres en tableta y cuatro en escritorio. La primera foto ocupa el doble.
+
+**Visor de fotos.** Abre la foto completa sobre un fondo casi negro, con el nombre del álbum, la posición ("3 de 7"), el pie de foto y botones redondos de 48 px para cerrar, ir a la anterior y a la siguiente. Funciona con las flechas del teclado, con Inicio y Fin, con Escape y deslizando el dedo. Al cerrarlo, el foco vuelve a la miniatura de la última foto vista. Sin JavaScript, cada miniatura abre la foto sola. El fondo usa un valor propio (`rgba(12,18,38,.96)`), porque `::backdrop` no recibe las variables en algunos navegadores.
 
 **Pie.** Es azul oscuro, con la greca del escudo en oro y cuatro columnas.
 
@@ -142,7 +150,8 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 - **Motivos del escudo:**
   - el ajedrezado azul, como textura de la portada y de las tarjetas sin foto;
   - la greca, en el pie.
-- **Fotos:** horizontales en proporción 3:2, con radio de 24 px y sin filtros. Necesitan texto alternativo cuando aportan información.
+- **Fotos:** sin filtros. En noticias, horizontales en proporción 3:2 y con radio de 24 px. En la galería, recortadas en cuadrado en la cuadrícula y completas en el visor. Necesitan texto alternativo cuando aportan información; en la galería es obligatorio.
+- **Fotos de la galería:** JPG de 1600 px como máximo por el lado mayor, de menos de 1 MB y sin datos de ubicación. Solo con autorización firmada de las familias.
 - **Lo que no se usa:**
   - degradados en los textos;
   - efectos de vidrio;
@@ -151,4 +160,4 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 ## Movimiento
 
-Hay un solo movimiento orquestado: las marcas de la regla de "Nuestra historia" se dibujan al llegar a la sección. Fuera de eso, solo hay transiciones de 0,2 s al pasar el ratón. Con `prefers-reduced-motion` activado, nada se mueve.
+Hay un solo movimiento orquestado: las marcas de la regla de "Nuestra historia" se dibujan al llegar a la sección. Fuera de eso, hay transiciones de 0,2 s al pasar el ratón, un acercamiento leve (4 %, 0,5 s) al pasar sobre una foto y un fundido de 0,2 s al abrir el visor. Con `prefers-reduced-motion` activado, nada se mueve.

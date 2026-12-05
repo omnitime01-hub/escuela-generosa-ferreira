@@ -1,3 +1,11 @@
+{%- comment -%}
+  Fecha en español. Parámetros: fecha y formato (opcional).
+  Sin formato: "4 de diciembre de 2026". Con formato="mes": "Diciembre de 2026".
+{%- endcomment -%}
 {%- assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," -%}
 {%- assign mi = include.fecha | date: "%-m" | minus: 1 -%}
+{%- if include.formato == "mes" -%}
+{{- meses[mi] | capitalize }} de {{ include.fecha | date: "%Y" -}}
+{%- else -%}
 {{- include.fecha | date: "%-d" }} de {{ meses[mi] }} de {{ include.fecha | date: "%Y" -}}
+{%- endif -%}

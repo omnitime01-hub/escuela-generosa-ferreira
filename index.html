@@ -193,6 +193,37 @@ layout: default
     </div>
   </section>
 
+  {%- assign albumes = site.galeria | where_exp: "a", "a.fotos.size > 0" | sort: 'date' | reverse -%}
+  {%- if albumes.size > 0 %}
+  <section class="section" id="galeria">
+    <div class="wrap">
+      <header class="sec-head row">
+        <div>
+          <h2>La vida en la escuela</h2>
+          <p class="intro">Clases, actividades y encuentros con las familias, en fotos.</p>
+        </div>
+        <a class="btn alt" href="{{ '/galeria/' | relative_url }}">Ver la galería</a>
+      </header>
+      {%- comment -%} Portadas de los álbumes más recientes; si son menos de cinco, se completa con más fotos de esos álbumes. {%- endcomment -%}
+      {%- assign n = 0 %}
+      <ul class="mosaic">
+        {%- for a in albumes limit:5 %}
+        <li><a href="{{ a.url | relative_url }}"><img src="{{ a.fotos.first.imagen }}" alt="" loading="lazy" decoding="async"><span class="m-label">{{ a.title | escape }}</span></a></li>
+        {%- assign n = n | plus: 1 %}
+        {%- endfor %}
+        {%- for a in albumes %}
+        {%- for f in a.fotos offset:1 %}
+        {%- if n < 5 %}
+        <li aria-hidden="true"><a href="{{ a.url | relative_url }}" tabindex="-1"><img src="{{ f.imagen }}" alt="" loading="lazy" decoding="async"></a></li>
+        {%- assign n = n | plus: 1 %}
+        {%- endif %}
+        {%- endfor %}
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+  {%- endif %}
+
   <section class="section" id="ubicacion">
     <div class="wrap">
       <header class="sec-head">

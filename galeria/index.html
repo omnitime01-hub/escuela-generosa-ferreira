@@ -1,0 +1,29 @@
+---
+layout: default
+title: Galería de fotos
+description: Fotos de la vida en la Escuela Generosa Ferreira, con clases, actividades, formación docente y encuentros con las familias.
+---
+{%- assign albumes = site.galeria | sort: 'date' | reverse -%}
+<section class="page-head">
+  <div class="wrap">
+    <div class="tile tile-brand page-intro">
+      <h1>Galería de fotos</h1>
+      <p class="lead">La vida en la escuela: clases, actividades, formación docente y encuentros con las familias.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {%- if albumes.size > 0 %}
+    <ul class="cards">
+      {%- for album in albumes %}
+      {% include album.html album=album nivel="h2" %}
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="empty">Muy pronto publicaremos los primeros álbumes de fotos.</p>
+    {%- endif %}
+    <p class="photo-note"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Publicamos fotos de estudiantes solo con la autorización firmada de sus familias. Si quieres que retiremos una foto, pídelo en la dirección de la escuela.</p>
+  </div>
+</section>

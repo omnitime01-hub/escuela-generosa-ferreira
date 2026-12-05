@@ -18,18 +18,31 @@ https://omnitime01-hub.github.io/escuela-generosa-ferreira/
 
 Para corregir o borrar una noticia, se abre desde la misma lista.
 
-### Reglas para las fotos
+## Cómo publicar un álbum de fotos
+
+1. En https://app.pagescms.org, abrir la sección **Galería de fotos**.
+2. Pulsar **Add an entry** (Agregar) y llenar:
+   - **Nombre del álbum**, por ejemplo "Feria de ciencias 2026"
+   - **Fecha de la actividad** (los álbumes se ordenan por esta fecha)
+   - **Descripción breve**
+   - **Fotos**: para cada una, subir la foto y escribir **qué se ve en ella**. El pie de foto es opcional. La primera foto es la portada del álbum.
+3. Pulsar **Save** (Guardar). En uno o dos minutos el álbum aparece en la galería y en la portada.
+
+### Reglas para las fotos (noticias y galería)
 
 - Publicar solo fotos de estudiantes con autorización firmada de padres o tutores.
 - No poner el nombre completo de un niño junto a su foto.
+- No publicar fotos de listas de asistencia, actas u otros papeles con nombres, teléfonos o firmas.
 - Escribir siempre la descripción de la foto (para personas ciegas o con baja visión).
-- Usar fotos horizontales y de tamaño moderado (menos de 1 MB). Se pueden comprimir en https://squoosh.app
+- Usar fotos de menos de 1 MB. Se pueden reducir en https://squoosh.app, que además borra la ubicación GPS que guardan algunos celulares.
+- En noticias conviene usar fotos horizontales.
 
 ## Para quien mantiene el sitio
 
 - Sitio estático con Jekyll (el generador incluido en GitHub Pages).
 - `index.html`: portada. `noticias/index.html`: lista de noticias. Las noticias están en `_posts/`.
-- Plantillas en `_layouts/`, piezas reutilizables en `_includes/` (por ejemplo, la tarjeta de noticia), estilos en `assets/css/estilos.css`, fotos de noticias en `assets/noticias/`.
+- `galeria/index.html`: lista de álbumes. Cada álbum es un archivo en `_galeria/` con su lista de fotos; las fotos están en `assets/galeria/`. La página de cada álbum y el visor de fotos están en `_layouts/album.html`, y el visor se maneja desde `assets/js/sitio.js`.
+- Plantillas en `_layouts/`, piezas reutilizables en `_includes/` (por ejemplo, las tarjetas de noticia y de álbum), estilos en `assets/css/estilos.css`, fotos de noticias en `assets/noticias/`.
 - `DESIGN.md`: colores, tipografía, espaciado y componentes del sitio. Los valores están como variables CSS al principio de `estilos.css`. Conviene usarlos en lugar de colores o medidas sueltas.
-- `.pages.yml`: formulario de Pages CMS.
-- Si se conecta un dominio propio: en `_config.yml` cambiar `url` y dejar `baseurl: ""`, y en `.pages.yml` cambiar `output` a `/assets/noticias`.
+- `.pages.yml`: formularios de Pages CMS (noticias y galería) y sus dos carpetas de fotos.
+- Si se conecta un dominio propio: en `_config.yml` cambiar `url` y dejar `baseurl: ""`, y en `.pages.yml` quitar `/escuela-generosa-ferreira` de los dos `output`. Las fotos ya publicadas guardan la ruta antigua, así que también hay que corregirla en `_posts/` y `_galeria/`.

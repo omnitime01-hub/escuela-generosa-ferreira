@@ -16,9 +16,20 @@ exclude:
   - README.md
   - DESIGN.md
 
+# Galería: cada álbum es un archivo en _galeria/ (se crean desde Pages CMS).
+collections:
+  galeria:
+    output: true
+    permalink: /galeria/:year/:title/
+
 defaults:
   - scope:
       path: ""
       type: posts
     values:
       layout: post
+  - scope:
+      path: ""
+      type: galeria
+    values:
+      layout: album

@@ -1,0 +1,30 @@
+{%- comment -%}
+  Tarjeta de álbum. Parámetros: album y nivel (h2 o h3; por defecto h3).
+  La portada es la primera foto; si hay tres o más, se ven dos más al lado.
+{%- endcomment -%}
+{%- assign a = include.album -%}
+{%- assign h = include.nivel | default: 'h3' -%}
+{%- assign total = a.fotos | size -%}
+<li class="post-card album-card">
+  <div class="visual{% if total >= 3 %} collage{% endif %}" aria-hidden="true">
+    {%- if total > 0 %}
+    {%- for f in a.fotos limit:3 %}
+    {%- if forloop.index == 1 or total >= 3 %}
+    <img src="{{ f.imagen }}" alt="" loading="lazy" decoding="async">
+    {%- endif %}
+    {%- endfor %}
+    {%- else %}
+    <span class="badge"><svg class="icon"><use href="#i-camera"/></svg></span>
+    {%- endif %}
+  </div>
+  <div class="body">
+    <p class="meta">
+      <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>{{ total }} {% if total == 1 %}foto{% else %}fotos{% endif %}</span>
+      <time datetime="{{ a.date | date: '%Y-%m-%d' }}">{% include fecha.html fecha=a.date formato="mes" %}</time>
+    </p>
+    <{{ h }}><a href="{{ a.url | relative_url }}">{{ a.title | escape }}</a></{{ h }}>
+    {%- if a.descripcion %}
+    <p>{{ a.descripcion | strip_html | truncate: 180 | escape }}</p>
+    {%- endif %}
+  </div>
+</li>

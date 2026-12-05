@@ -1,0 +1,55 @@
+---
+layout: default
+---
+{%- assign total = page.fotos | size -%}
+<article class="album-page">
+  <div class="wrap">
+    <a class="back" href="{{ '/galeria/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>Toda la galería</a>
+    <header class="post-head">
+      <p class="meta">
+        <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>{{ total }} {% if total == 1 %}foto{% else %}fotos{% endif %}</span>
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include fecha.html fecha=page.date formato="mes" %}</time>
+      </p>
+      <h1>{{ page.title | escape }}</h1>
+      {%- if page.descripcion %}
+      <p class="lead">{{ page.descripcion | escape }}</p>
+      {%- endif %}
+    </header>
+
+    {%- if total > 0 %}
+    <ul class="photo-grid" data-visor aria-label="Fotos del álbum">
+      {%- for f in page.fotos %}
+      <li><a href="{{ f.imagen }}"{% if f.pie %} data-pie="{{ f.pie | escape }}"{% endif %} aria-haspopup="dialog"><img src="{{ f.imagen }}" alt="{{ f.alt | default: '' | escape }}"{% if forloop.index > 4 %} loading="lazy"{% endif %} decoding="async"></a></li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="empty">Este álbum todavía no tiene fotos.</p>
+    {%- endif %}
+
+    <footer class="post-foot">
+      <a class="btn alt" href="{{ '/galeria/' | relative_url }}">Ver todos los álbumes</a>
+      <a class="btn" href="{{ '/' | relative_url }}#admisiones">Agendar una visita</a>
+    </footer>
+  </div>
+</article>
+
+{%- if total > 0 %}
+<dialog class="viewer" id="visor" aria-labelledby="visor-titulo">
+  <div class="viewer-top">
+    <p class="viewer-title" id="visor-titulo">{{ page.title | escape }}</p>
+    <p class="viewer-count" aria-hidden="true"><span data-pos>1</span> de {{ total }}</p>
+    <button type="button" class="viewer-btn" data-cerrar aria-label="Cerrar el visor"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <figure class="viewer-stage">
+    <img data-foto src="{{ page.fotos.first.imagen }}" alt="{{ page.fotos.first.alt | default: '' | escape }}">
+    <figcaption data-pie hidden></figcaption>
+  </figure>
+  {%- if total > 1 %}
+  <div class="viewer-nav">
+    <button type="button" class="viewer-btn" data-anterior aria-label="Foto anterior"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <button type="button" class="viewer-btn" data-siguiente aria-label="Foto siguiente"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+  </div>
+  {%- endif %}
+  <p class="sr-only" aria-live="polite" data-aviso></p>
+</dialog>
+{%- endif %}

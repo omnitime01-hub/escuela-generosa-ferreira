@@ -39,4 +39,48 @@
     menu.addEventListener('keydown',function(e){ if(e.key==='Escape'&&menu.open){ menu.open=false; menu.querySelector('summary').focus(); } });
     document.addEventListener('click',function(e){ if(menu.open&&!menu.contains(e.target)){ menu.open=false; } });
   }
+
+  // Galería: visor de fotos. Sin JavaScript, cada miniatura abre la foto sola.
+  var grid=document.querySelector('[data-visor]'), visor=document.getElementById('visor');
+  if(grid&&visor&&typeof visor.showModal==='function'){
+    var links=[].slice.call(grid.querySelectorAll('a')), actual=0, x0=null, y0=null;
+    var foto=visor.querySelector('[data-foto]'), pie=visor.querySelector('[data-pie]'),
+        pos=visor.querySelector('[data-pos]'), aviso=visor.querySelector('[data-aviso]');
+    var mostrar=function(n){
+      actual=(n+links.length)%links.length;
+      var a=links[actual], alt=a.querySelector('img').alt;
+      foto.src=a.href; foto.alt=alt;
+      pie.textContent=a.getAttribute('data-pie')||''; pie.hidden=!pie.textContent;
+      pos.textContent=actual+1;
+      aviso.textContent='Foto '+(actual+1)+' de '+links.length+(alt?'. '+alt:'');
+      // Precargar la anterior y la siguiente
+      [actual+1,actual-1].forEach(function(k){ new Image().src=links[(k+links.length)%links.length].href; });
+    };
+    links.forEach(function(a,n){
+      a.addEventListener('click',function(e){
+        if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return; // abrir en otra pestaña sigue funcionando
+        e.preventDefault(); aviso.textContent=''; mostrar(n); visor.showModal();
+      });
+    });
+    var boton=function(sel,fn){ var b=visor.querySelector(sel); if(b) b.addEventListener('click',fn); };
+    boton('[data-anterior]',function(){ mostrar(actual-1); });
+    boton('[data-siguiente]',function(){ mostrar(actual+1); });
+    boton('[data-cerrar]',function(){ visor.close(); });
+    visor.addEventListener('keydown',function(e){
+      if(links.length<2) return;
+      var k={ArrowLeft:actual-1,ArrowRight:actual+1,Home:0,End:links.length-1}[e.key];
+      if(k!==undefined){ e.preventDefault(); mostrar(k); }
+    });
+    // Tocar el fondo oscuro cierra el visor
+    visor.addEventListener('click',function(e){ if(e.target===visor||e.target.classList.contains('viewer-stage')) visor.close(); });
+    // Al cerrar, el foco vuelve a la miniatura de la última foto vista
+    visor.addEventListener('close',function(){ links[actual].focus(); });
+    // Deslizar el dedo para pasar de foto
+    visor.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+    visor.addEventListener('touchend',function(e){
+      if(x0===null||links.length<2) return;
+      var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+      if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)) mostrar(dx<0?actual+1:actual-1);
+    },{passive:true});
+  }
 })();

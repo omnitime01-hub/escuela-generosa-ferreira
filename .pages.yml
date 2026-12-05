@@ -1,10 +1,21 @@
 # Configuración de Pages CMS (https://app.pagescms.org)
-# Define el formulario con el que el personal de la escuela publica noticias.
+# Define los formularios con los que el personal de la escuela publica noticias y álbumes de fotos.
 
+# Dos carpetas de fotos: una para noticias y otra para la galería.
+# Con un dominio propio (baseurl vacío en _config.yml), quitar /escuela-generosa-ferreira de cada "output".
 media:
-  input: assets/noticias
-  # Con un dominio propio (baseurl vacío en _config.yml), cambiar a: /assets/noticias
-  output: /escuela-generosa-ferreira/assets/noticias
+  - name: noticias
+    label: Fotos de noticias
+    input: assets/noticias
+    output: /escuela-generosa-ferreira/assets/noticias
+    categories: [image]
+    rename: safe
+  - name: galeria
+    label: Fotos de la galería
+    input: assets/galeria
+    output: /escuela-generosa-ferreira/assets/galeria
+    categories: [image]
+    rename: safe
 
 content:
   - name: noticias
@@ -49,6 +60,8 @@ content:
         label: Foto principal (opcional)
         description: Solo fotos con autorización firmada de las familias.
         type: image
+        options:
+          media: noticias
       - name: imagen_alt
         label: Descripción de la foto
         description: Qué se ve en la foto, para personas que usan lector de pantalla. Obligatoria si subes una foto.
@@ -56,3 +69,66 @@ content:
       - name: body
         label: Texto
         type: rich-text
+
+  - name: galeria
+    label: Galería de fotos
+    type: collection
+    path: _galeria
+    filename: '/{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      search: [title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Nombre del álbum
+        description: Por ejemplo, "Feria de ciencias 2026".
+        type: string
+        required: true
+        options:
+          maxlength: 80
+      - name: date
+        label: Fecha de la actividad
+        description: Los álbumes se ordenan por esta fecha, del más reciente al más antiguo.
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: descripcion
+        label: Descripción breve
+        description: Una o dos frases sobre la actividad. Aparece en la lista de álbumes.
+        type: text
+        options:
+          maxlength: 220
+      - name: fotos
+        label: Fotos
+        description: La primera foto es la portada del álbum. Solo fotos con autorización firmada de las familias, y nunca fotos de listas, actas u otros papeles con datos personales.
+        type: object
+        list:
+          min: 1
+          max: 40
+        fields:
+          - name: imagen
+            label: Foto
+            description: JPG o PNG de menos de 1 MB. Si pesa más, redúcela antes de subirla (por ejemplo, con squoosh.app).
+            type: image
+            required: true
+            options:
+              media: galeria
+          - name: alt
+            label: Qué se ve en la foto
+            description: Para quienes usan lector de pantalla. Por ejemplo, "Estudiantes de 3.º plantan un árbol en el patio". Sin nombres completos de menores.
+            type: string
+            required: true
+            options:
+              maxlength: 160
+          - name: pie
+            label: Pie de foto (opcional)
+            description: Texto corto que se ve debajo de la foto al ampliarla.
+            type: string
+            options:
+              maxlength: 160
