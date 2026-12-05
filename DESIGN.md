@@ -118,7 +118,7 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 **Bloques.** Tienen radio de 32 px, un relleno de 24 a 48 px y un fondo de color plano según su función. Dos bloques vecinos nunca tienen el mismo fondo y el mismo tamaño.
 
-**Cabecera.** Es blanca y queda fija arriba. Lleva el escudo, el nombre y un subtítulo. Por debajo de 1180 px, la navegación pasa a un menú desplegable.
+**Cabecera.** Es blanca y queda fija arriba. Lleva el escudo, el nombre y un subtítulo. Por debajo de 1100 px, la navegación pasa a un menú desplegable.
 
 **Encabezado de sección.** El título va a la izquierda y la entradilla a la derecha. No se usan antetítulos en mayúsculas.
 
@@ -141,6 +141,12 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 **Botón flotante de WhatsApp.** Es una píldora verde (`--verde-700`, `--verde-800` al pasar el ratón) fija abajo a la derecha, con ícono y la palabra "WhatsApp". Solo aparece si hay número en `_config.yml`, y no se imprime.
 
 **Datos de contacto.** Solo se muestran los que existen; nunca "por confirmar". El teléfono y el correo son enlaces para llamar y escribir.
+
+**Foto de la portada.** Ocupa el bloque a la derecha del título: la entrada de la escuela recortada para llenar el bloque, con una etiqueta blanca abajo a la izquierda con el escudo en un círculo y el texto "Te damos la bienvenida". En la portada solo van fotos sin niños.
+
+**Página para familias.** Una cuadrícula de bloques blancos con borde, uno por tema, cada uno con su ícono en un cuadro `--azul-100`. El bloque "¿Tienes dudas?" va en `--azul-100` con el ícono en blanco. Los temas sin datos no se muestran.
+
+**Menú.** Seis enlaces: Nosotros, Niveles, Familias, Noticias, Galería y Contacto, más el botón "Agendar visita". Historia e Inclusión siguen en la portada, debajo de Nosotros.
 
 **Pie.** Es azul oscuro, con la greca del escudo en oro y tres columnas: escudo, secciones y contacto.
 

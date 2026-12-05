@@ -1,0 +1,91 @@
+---
+layout: default
+title: Información para familias
+description: Horario, uniforme, lista de útiles, calendario escolar y documentos de la Escuela Generosa Ferreira.
+---
+{%- include contacto.html %}
+{%- assign fam = site.data.familias %}
+{%- assign detalle = fam.horario_detalle | strip %}
+{%- assign uniforme = fam.uniforme | strip %}
+{%- assign utiles = fam.utiles | strip %}
+{%- assign calendario = fam.calendario | where_exp: "d", "d.actividad" %}
+{%- assign documentos = fam.documentos | where_exp: "d", "d.archivo" %}
+<section class="page-head">
+  <div class="wrap">
+    <div class="tile tile-brand page-intro">
+      <h1>Información para familias</h1>
+      <p class="lead">Lo que necesitas saber para el día a día en la escuela.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap info-grid">
+    <article class="tile info">
+      <h2 class="info-head"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>Horario</h2>
+      <p class="info-big">{% if c_horario != "" %}{{ c_horario }}{% else %}Jornada Escolar Extendida{% endif %}</p>
+      {%- if c_horario != "" %}
+      <p>Jornada Escolar Extendida.</p>
+      {%- endif %}
+      {%- if detalle != "" %}
+      <div class="info-body">{{ detalle | markdownify }}</div>
+      {%- endif %}
+    </article>
+
+    {%- if uniforme != "" %}
+    <article class="tile info">
+      <h2 class="info-head"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-shirt"/></svg></span>Uniforme</h2>
+      <div class="info-body">{{ uniforme | markdownify }}</div>
+    </article>
+    {%- endif %}
+
+    {%- if utiles != "" %}
+    <article class="tile info">
+      <h2 class="info-head"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Lista de útiles</h2>
+      <div class="info-body">{{ utiles | markdownify }}</div>
+    </article>
+    {%- endif %}
+
+    {%- if calendario.size > 0 %}
+    <article class="tile info">
+      <h2 class="info-head"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>Calendario escolar</h2>
+      <dl class="cal">
+        {%- for d in calendario %}
+        <div><dt>{{ d.fecha | escape }}</dt><dd>{{ d.actividad | escape }}</dd></div>
+        {%- endfor %}
+      </dl>
+    </article>
+    {%- endif %}
+
+    {%- if documentos.size > 0 %}
+    <article class="tile info">
+      <h2 class="info-head"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span>Documentos para descargar</h2>
+      <ul class="docs">
+        {%- for d in documentos %}
+        {%- assign ext = d.archivo | split: '.' | last | upcase %}
+        <li><a href="{{ d.archivo }}" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>{{ d.titulo | default: 'Documento' | escape }} <span class="docs-ext">({{ ext }})</span></span></a></li>
+        {%- endfor %}
+      </ul>
+    </article>
+    {%- endif %}
+
+    <article class="tile info info-help">
+      <h2 class="info-head"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>¿Tienes dudas?</h2>
+      <p>Escríbenos o llámanos y te ayudamos.</p>
+      <div class="cta-row">
+        {%- if c_wa != "" %}
+        <a class="btn btn-wa" href="https://wa.me/{{ c_wa }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+        {%- endif %}
+        {%- if c_tel != "" %}
+        <a class="btn alt" href="{{ c_tel_href }}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a>
+        {%- endif %}
+        <a class="btn alt" href="{{ '/' | relative_url }}#admisiones">Cómo inscribirse</a>
+      </div>
+    </article>
+  </div>
+  {%- if uniforme == "" and utiles == "" and calendario.size == 0 and documentos.size == 0 %}
+  <div class="wrap">
+    <p class="empty info-soon">Muy pronto publicaremos aquí el uniforme, la lista de útiles, el calendario escolar y documentos para descargar.</p>
+  </div>
+  {%- endif %}
+</section>

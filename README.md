@@ -37,6 +37,12 @@ Para corregir o borrar una noticia, se abre desde la misma lista.
 - Usar fotos de menos de 1 MB. Se pueden reducir en https://squoosh.app, que además borra la ubicación GPS que guardan algunos celulares.
 - En noticias conviene usar fotos horizontales.
 
+## Información para familias
+
+La página `/familias/` muestra el horario, el uniforme, la lista de útiles, el calendario escolar y documentos para descargar. Se edita en Pages CMS, en **Información para familias**. Lo que quede vacío no se muestra. El horario general sale de `_config.yml`.
+
+Los documentos se guardan en `assets/documentos/` (PDF o Word). Nunca deben llevar datos personales de estudiantes o familias.
+
 ## Teléfono, WhatsApp, correo y horario
 
 Estos datos se cambian en `_config.yml`, en el bloque `contacto` (se puede editar desde GitHub con el lápiz). Lo que quede entre comillas vacías (`""`) no se muestra en el sitio.
@@ -60,5 +66,7 @@ Los cambios en `_config.yml` tardan uno o dos minutos en verse en el sitio.
 - Plantillas en `_layouts/`, piezas reutilizables en `_includes/` (por ejemplo, las tarjetas de noticia y de álbum), estilos en `assets/css/estilos.css`, fotos de noticias en `assets/noticias/`.
 - `DESIGN.md`: colores, tipografía, espaciado y componentes del sitio. Los valores están como variables CSS al principio de `estilos.css`. Conviene usarlos en lugar de colores o medidas sueltas.
 - Al compartir un enlace en WhatsApp o Facebook se ve la foto de la noticia, la portada del álbum o, en las demás páginas, `assets/compartir.jpg` (1200 × 630). Los íconos son `favicon.png` y `apple-touch-icon.png`, sacados de `logo.webp`.
+- `familias/index.html`: página para familias. Sus datos están en `_data/familias.yml`, que edita Pages CMS (guarda solo los campos declarados en `.pages.yml`; si se agrega un campo al archivo, hay que declararlo también allí).
+- La foto de la portada es `assets/img/entrada.jpg`, la entrada de la escuela, sin personas.
 - `.pages.yml`: formularios de Pages CMS (noticias y galería) y sus dos carpetas de fotos.
 - Si se conecta un dominio propio: en `_config.yml` cambiar `url` y dejar `baseurl: ""`, y en `.pages.yml` quitar `/escuela-generosa-ferreira` de los dos `output`. Las fotos ya publicadas guardan la ruta antigua, así que también hay que corregirla en `_posts/` y `_galeria/`.
