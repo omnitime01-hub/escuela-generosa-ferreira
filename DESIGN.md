@@ -89,13 +89,15 @@ Las líneas de texto no pasan de unos 62 caracteres.
 
 ## Forma y profundidad
 
-- **Radios:**
-  - `--r-sm` 8 px
-  - `--r-md` 16 px
-  - `--r-lg` 24 px
-  - `--r-xl` 32 px
-  - `--r-pill` 999 px
-- **Sombra:** hay una sola, `--shadow-pop`, y solo la usan el menú desplegable y la tarjeta del formulario. Todo lo demás se separa con el color de fondo o con un borde de 1 px.
+- **Radios:** dos tamaños para que todo se vea parejo.
+  - `--r-box` 28 px: todo recuadro, de cualquier tamaño (bloques, tarjetas, formulario, mapa, fotos sueltas, menú).
+  - `--r-in` 14 px: lo que va dentro de un recuadro (cuadros de íconos, campos del formulario, fotos de la cuadrícula).
+  - `--r-sm` 8 px solo para etiquetas pequeñas sobre el mapa, y `--r-pill` 999 px para botones y etiquetas.
+- **Borde y sombra de los recuadros:** todos llevan la misma sombra suave, `--shadow-soft`. Los blancos además tienen un contorno casi invisible de 1 px, `--edge` (azul al 7 %). No se usa la línea gris `--border` alrededor de recuadros, solo como divisor.
+- **Al pasar el ratón:** lo que se puede pulsar (tarjetas de noticias y álbumes, enlaces de la página 404) sube 3 px y cambia a `--shadow-lift`. Con movimiento reducido, solo cambia la sombra.
+- **`--shadow-pop`:** solo para lo que flota encima de todo: menú desplegable, botón de WhatsApp, marcador del mapa y etiquetas sobre las fotos.
+- **Íconos en cuadro:** 44 px (40 px en el celular), con radio `--r-in`.
+- **Relleno:** los bloques grandes usan `--tile-pad` (24 a 48 px); las tarjetas pequeñas, 24 px (16 px en el celular cuando van en dos columnas).
 
 ## Componentes
 
@@ -117,7 +119,7 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 - "(obligatorio)" escrito en el texto de la etiqueta;
 - en caso de error, borde `--error` y un mensaje escrito.
 
-**Bloques.** Tienen radio de 32 px, un relleno de 24 a 48 px y un fondo de color plano según su función. Dos bloques vecinos nunca tienen el mismo fondo y el mismo tamaño.
+**Bloques.** Tienen radio de 28 px, un relleno de 24 a 48 px y un fondo de color plano según su función. Dos bloques vecinos nunca tienen el mismo fondo y el mismo tamaño.
 
 **Cabecera.** Es blanca y queda fija arriba. Lleva el escudo, el nombre y un subtítulo. Por debajo de 1100 px, la navegación pasa a un menú desplegable.
 
@@ -133,7 +135,7 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 **Mosaico de la portada.** Muestra la portada de hasta cinco álbumes, del más reciente al más antiguo; si hay menos de cinco álbumes, se completa con otras fotos de esos álbumes. El primero ocupa un bloque grande. Cada portada lleva el nombre del álbum en una etiqueta `--azul-900` con texto blanco. Las fotos de relleno no tienen etiqueta y los lectores de pantalla las saltan.
 
-**Cuadrícula de fotos.** Es la página de cada álbum. Las fotos van recortadas en cuadrado, con radio de 16 px y 12 px de separación: dos columnas en celular, tres en tableta y cuatro en escritorio. La primera foto ocupa el doble.
+**Cuadrícula de fotos.** Es la página de cada álbum. Las fotos van recortadas en cuadrado, con radio de 14 px y 12 px de separación: dos columnas en celular, tres en tableta y cuatro en escritorio. La primera foto ocupa el doble.
 
 **Visor de fotos.** Abre la foto completa sobre un fondo casi negro, con el nombre del álbum, la posición ("3 de 7"), el pie de foto y botones redondos de 48 px para cerrar, ir a la anterior y a la siguiente. Funciona con las flechas del teclado, con Inicio y Fin, con Escape y deslizando el dedo. Al cerrarlo, el foco vuelve a la miniatura de la última foto vista. Sin JavaScript, cada miniatura abre la foto sola. El fondo usa un valor propio (`rgba(12,18,38,.96)`), porque `::backdrop` no recibe las variables en algunos navegadores.
 
@@ -145,7 +147,7 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 **Foto de la portada.** Ocupa el bloque a la derecha del título: la entrada de la escuela recortada para llenar el bloque, con una etiqueta blanca abajo a la izquierda con el escudo en un círculo y el texto "Te damos la bienvenida". En la portada solo van fotos sin niños. En la Historia, una vista aérea de la escuela va en la columna izquierda, debajo del título (4:3 en escritorio y 16:9 en celular y tableta), con la etiqueta blanca "Vista aérea de la escuela".
 
-**Página para familias.** Una cuadrícula de bloques blancos con borde, uno por tema, cada uno con su ícono en un cuadro `--azul-100`. El bloque "¿Tienes dudas?" va en `--azul-100` con el ícono en blanco. Los temas sin datos no se muestran.
+**Página para familias.** Una cuadrícula de bloques blancos con sombra suave, uno por tema, cada uno con su ícono en un cuadro `--azul-100`. El bloque "¿Tienes dudas?" va en `--azul-100` con el ícono en blanco. Los temas sin datos no se muestran.
 
 **Orden de la portada.** Presentación, Novedades, Niveles, Nosotros (misión, visión y valores), Inclusión, Historia, Galería, Cómo inscribirse y Contacto. Contacto va al final, justo antes del pie.
 
@@ -154,7 +156,7 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 - las noticias se deslizan de lado, cada tarjeta al 84 % del ancho para que la siguiente se asome, con la foto de 140 px de alto y el resumen en tres líneas;
 - en Inclusión, los servicios y las cifras son más compactos, y las cifras van en dos columnas.
 
-**Valores.** Ocho bloques en dos columnas desde el celular y en cuatro desde 980 px. En el celular el ícono es de 36 px y el texto más pequeño.
+**Valores.** Ocho tarjetas blancas sueltas, separadas 12 px, con la sombra suave: dos columnas desde el celular y cuatro desde 980 px. En el celular el ícono es de 40 px y el texto más pequeño.
 
 **Menú.** Seis enlaces: Nosotros, Niveles, Familias, Noticias, Galería y Contacto, más el botón "Agendar visita". Historia e Inclusión siguen en la portada, debajo de Nosotros.
 
@@ -166,7 +168,7 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 **Filtro de noticias.** En la página de Noticias, una fila de botones en forma de píldora ("Todas", "Noticias", "Avisos", "Eventos") con el número de publicaciones de cada tipo. El elegido se rellena con el color de su tipo: azul, vino o verde. Solo aparece si hay al menos dos tipos publicados.
 
-**Compartir una noticia.** Al final de cada noticia, un bloque `--azul-100` con radio `--r-xl` (32 px), el título "Comparte esta noticia", una línea de explicación y dos botones: "Compartir por WhatsApp" (verde, con ícono) y "Copiar enlace" (secundario, con ícono de enlace). Al copiar, el botón dice "¡Enlace copiado!" por 2,5 segundos. Sin JavaScript solo aparece el de WhatsApp. En el celular, los dos botones ocupan todo el ancho.
+**Compartir una noticia.** Al final de cada noticia, un bloque `--azul-100` con radio `--r-box` (28 px), el título "Comparte esta noticia", una línea de explicación y dos botones: "Compartir por WhatsApp" (verde, con ícono) y "Copiar enlace" (secundario, con ícono de enlace). Al copiar, el botón dice "¡Enlace copiado!" por 2,5 segundos. Sin JavaScript solo aparece el de WhatsApp. En el celular, los dos botones ocupan todo el ancho.
 
 **Escudo.** En la cabecera y el pie se ve a 48 px y en la etiqueta de la portada a 40 px. Se usan copias de 96 y 144 px, nunca el original de 1024 px.
 
@@ -191,13 +193,13 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
   - el ajedrezado azul, como textura de la portada y de las tarjetas sin foto;
   - la greca, en el pie.
 - **Imagen para compartir:** `assets/compartir.jpg`, 1200 × 630, fondo `--azul-900`, el escudo con marco oro, el nombre en blanco y una franja oro abajo.
-- **Fotos:** sin filtros. En noticias, horizontales en proporción 3:2 y con radio de 24 px. En la galería, recortadas en cuadrado en la cuadrícula y completas en el visor. Necesitan texto alternativo cuando aportan información; en la galería es obligatorio.
+- **Fotos:** sin filtros. En noticias, horizontales en proporción 3:2 y con radio de 28 px. En la galería, recortadas en cuadrado en la cuadrícula y completas en el visor. Necesitan texto alternativo cuando aportan información; en la galería es obligatorio.
 - **Fotos de la galería:** JPG de 1600 px como máximo por el lado mayor, de menos de 1 MB y sin datos de ubicación. Solo con autorización firmada de las familias.
 - **Lo que no se usa:**
   - degradados en los textos;
   - efectos de vidrio;
   - emojis como iconos;
-  - sombras en todas las tarjetas.
+  - sombras fuertes en las tarjetas (solo la suave, `--shadow-soft`).
 
 ## Movimiento
 
