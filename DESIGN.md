@@ -64,6 +64,7 @@ El sitio no tiene modo oscuro.
 
 - **Títulos:** Bricolage Grotesque, pesos 700 y 800, con interletrado algo cerrado en los tamaños grandes.
 - **Texto:** Atkinson Hyperlegible, pesos 400 y 700. Se diseñó para personas con baja visión, lo que encaja con una escuela inclusiva.
+- **Archivos:** las dos se sirven desde el propio sitio (`assets/fonts/`, formato WOFF2, juegos latino y latino extendido), no desde Google Fonts. Bricolage es un solo archivo variable para los pesos 500 a 800. Las licencias (OFL) están en la misma carpeta. Se precargan Bricolage y Atkinson normal.
 
 | Variable | Tamaño | Interlineado | Uso |
 |---|---|---|---|
@@ -147,6 +148,11 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 **Página para familias.** Una cuadrícula de bloques blancos con borde, uno por tema, cada uno con su ícono en un cuadro `--azul-100`. El bloque "¿Tienes dudas?" va en `--azul-100` con el ícono en blanco. Los temas sin datos no se muestran.
 
 **Orden de la portada.** Presentación, Novedades, Niveles, Nosotros (misión, visión y valores), Inclusión, Historia, Galería, Cómo inscribirse y Contacto. Contacto va al final, justo antes del pie.
+
+**Portada en el celular (menos de 720 px).** Para que no sea tan larga:
+- el bloque de ubicación de la presentación no se muestra (los datos están en Contacto);
+- las noticias se deslizan de lado, cada tarjeta al 84 % del ancho para que la siguiente se asome, con la foto de 140 px de alto y el resumen en tres líneas;
+- en Inclusión, los servicios y las cifras son más compactos, y las cifras van en dos columnas.
 
 **Valores.** Ocho bloques en dos columnas desde el celular y en cuatro desde 980 px. En el celular el ícono es de 36 px y el texto más pequeño.
 

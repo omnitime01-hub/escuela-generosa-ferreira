@@ -73,7 +73,7 @@ Los cambios en `_config.yml` tardan uno o dos minutos en verse en el sitio.
 - Sitio estático con Jekyll (el generador incluido en GitHub Pages).
 - `index.html`: portada. `noticias/index.html`: lista de noticias. Las noticias están en `_posts/`.
 - `galeria/index.html`: lista de álbumes. Cada álbum es un archivo en `_galeria/` con su lista de fotos; las fotos están en `assets/galeria/`. La página de cada álbum y el visor de fotos están en `_layouts/album.html`, y el visor se maneja desde `assets/js/sitio.js`.
-- Plantillas en `_layouts/`, piezas reutilizables en `_includes/` (por ejemplo, las tarjetas de noticia y de álbum), estilos en `assets/css/estilos.css`, fotos de noticias en `assets/noticias/`.
+- Plantillas en `_layouts/`, piezas reutilizables en `_includes/` (por ejemplo, las tarjetas de noticia y de álbum), estilos en `assets/css/estilos.css`, fotos de noticias en `assets/noticias/`, tipos de letra en `assets/fonts/` (servidos desde el propio sitio, sin Google Fonts).
 - `DESIGN.md`: colores, tipografía, espaciado y componentes del sitio. Los valores están como variables CSS al principio de `estilos.css`. Conviene usarlos en lugar de colores o medidas sueltas.
 - Al compartir un enlace en WhatsApp o Facebook se ve la foto de la noticia, la portada del álbum o, en las demás páginas, `assets/compartir.jpg` (1200 × 630). Los íconos son `favicon.png` y `apple-touch-icon.png`, sacados de `logo.webp`.
 - El escudo de la cabecera, el pie y la foto de la portada usa copias pequeñas (`assets/img/escudo-96.webp` y `escudo-144.webp`, de unos 5 y 9 KB). `logo.webp` (1024 px) es el original y es el que se le indica a Google.

@@ -1,3 +1,13 @@
+/* ---------- Tipografías (servidas desde el propio sitio; licencia OFL en assets/fonts) ---------- */
+@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url('../fonts/atkinson-400-italic-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url('../fonts/atkinson-400-italic-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/atkinson-400-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/atkinson-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/atkinson-700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/atkinson-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500 800;font-display:swap;src:url('../fonts/bricolage-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500 800;font-display:swap;src:url('../fonts/bricolage-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
 /* Escuela Generosa Ferreira: hoja de estilos.
    Los valores salen de DESIGN.md. En el resto del archivo se usan solo variables. */
 
@@ -221,6 +231,7 @@ main:focus{outline:none}
 .t-place .tile-title{font-size:1.5rem;color:var(--primary)}
 .t-place p{margin:0;color:var(--text-muted)}
 .t-place a{color:var(--primary)}
+@media (max-width:719px){.t-place{display:none}}
 @media (min-width:720px){
   .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"intro intro" "crest stats" "crest incl" "place place"}
   .t-photo{min-height:300px;aspect-ratio:auto}
@@ -261,6 +272,13 @@ main:focus{outline:none}
 .filtro button[data-tipo="evento"][aria-pressed="true"]{background:var(--verde-700);border-color:var(--verde-700)}
 .filtro button[aria-pressed="true"] .filtro-n{background:rgba(255,255,255,.22)}
 .post-card[hidden]{display:none}
+/* Portada en el celular: las noticias se deslizan de lado y la siguiente se asoma */
+@media (max-width:719px){
+  #novedades .cards:has(> li:nth-child(2)){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:var(--s-4);margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter) var(--s-3);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);overscroll-behavior-x:contain}
+  #novedades .cards > li{scroll-snap-align:start}
+  #novedades .post-card .visual{height:140px}
+  #novedades .post-card .body > p:last-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+}
 .tag{display:inline-flex;align-items:center;padding:3px 12px;border-radius:var(--r-pill);background:var(--azul-700);color:var(--white);font-weight:700;font-size:.875rem;line-height:1.4}
 .tag.aviso{background:var(--vino-600)}
 .tag.evento{background:var(--verde-700)}
@@ -325,10 +343,17 @@ main:focus{outline:none}
 .s-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-md);background:var(--azul-900);color:var(--oro-500)}
 .services b{display:block;margin-bottom:var(--s-1);font-family:var(--font-display);font-size:var(--fs-h4);line-height:1.2;color:var(--white)}
 .services span{color:var(--azul-200)}
-.incl-stats{display:grid;gap:var(--s-8);margin:var(--s-16) 0 0;padding-top:var(--s-10);border-top:1px solid rgba(255,255,255,.18)}
+.incl-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-8);margin:var(--s-16) 0 0;padding-top:var(--s-10);border-top:1px solid rgba(255,255,255,.18)}
 .incl-stats dt{font-family:var(--font-display);font-weight:800;font-size:var(--fs-stat);line-height:1;letter-spacing:-.03em;color:var(--oro-500)}
 .incl-stats dd{margin:var(--s-3) 0 0;max-width:30ch;color:var(--azul-200)}
-@media (min-width:760px){.incl-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:519px){
+  .incl{gap:var(--s-8)}
+  .services li{grid-template-columns:40px minmax(0,1fr);gap:var(--s-3);padding:var(--s-4)}
+  .s-ico{width:40px;height:40px}
+  .incl-stats{gap:var(--s-5);margin-top:var(--s-10);padding-top:var(--s-8)}
+  .incl-stats dt{font-size:2.5rem}
+  .incl-stats dd{font-size:var(--fs-small)}
+}
 @media (min-width:980px){.incl{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-16);align-items:start}}
 
 /* ---------- Historia: marcas de estatura en la pared ---------- */
@@ -410,6 +435,7 @@ main:focus{outline:none}
 .steps{display:grid;margin:0;padding:0;list-style:none;counter-reset:paso}
 .steps li{counter-increment:paso;position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:var(--s-5);padding-bottom:var(--s-8)}
 .steps li:last-child{padding-bottom:0}
+@media (max-width:519px){.steps li{padding-bottom:var(--s-5)}}
 .steps li::before{content:counter(paso);position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--azul-700);color:var(--white);font-family:var(--font-display);font-weight:800;font-size:1.25rem}
 .steps li:not(:last-child)::after{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:var(--azul-500);opacity:.45}
 .steps b{display:block;margin:var(--s-2) 0 var(--s-1);font-family:var(--font-display);font-size:var(--fs-h4);line-height:1.2;color:var(--azul-900)}
