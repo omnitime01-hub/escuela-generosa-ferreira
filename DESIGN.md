@@ -154,6 +154,10 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 **Redes sociales.** En el pie, debajo del contacto, con el título "Síguenos" y cada red con su ícono en oro y su nombre.
 
+**Filtro de noticias.** En la página de Noticias, una fila de botones en forma de píldora ("Todas", "Noticias", "Avisos", "Eventos") con el número de publicaciones de cada tipo. El elegido se rellena con el color de su tipo: azul, vino o verde. Solo aparece si hay al menos dos tipos publicados.
+
+**Foto principal de una noticia.** Siempre en proporción 3:2, recortada para llenar el espacio, así el texto no se mueve mientras carga.
+
 **Mapa.** Antes de cargarse es un bloque `--azul-100` con calles dibujadas en blanco, un marcador `--vino-600`, la dirección y el botón "Mostrar el mapa". Al pulsarlo se cambia por el mapa de Google.
 
 **Página 404.** El bloque azul de encabezado con "Error 404" en oro, dos botones (inicio y contacto) y cuatro enlaces en tarjetas con ícono.

@@ -76,6 +76,32 @@
     });
   }
 
+  // Noticias: filtro por tipo. La elección queda en la dirección (#avisos, #eventos, #noticias)
+  var filtro=document.querySelector('[data-filtro]');
+  if(filtro){
+    var tarjetas=[].slice.call(document.querySelectorAll('.cards > .post-card')),
+        botones=[].slice.call(filtro.querySelectorAll('button')), estado=document.getElementById('filtro-estado');
+    var aplicar=function(boton,anunciar){
+      var t=boton.getAttribute('data-tipo'), n=0;
+      botones.forEach(function(b){ b.setAttribute('aria-pressed',b===boton?'true':'false'); });
+      tarjetas.forEach(function(c){ var ver=t==='todas'||c.getAttribute('data-tipo')===t; c.hidden=!ver; if(ver) n++; });
+      if(anunciar) estado.textContent='Se muestran '+(t==='todas'?'todas las publicaciones':'solo '+boton.getAttribute('data-nombre'))+': '+n+'.';
+    };
+    botones.forEach(function(b){
+      b.addEventListener('click',function(){
+        aplicar(b,true);
+        var h=b.getAttribute('data-hash');
+        history.replaceState(null,'',h?'#'+h:location.pathname+location.search);
+      });
+    });
+    var desdeDireccion=function(){
+      var b=botones.filter(function(b){ return b.getAttribute('data-hash')&&'#'+b.getAttribute('data-hash')===location.hash; })[0];
+      aplicar(b||botones[0],false);
+    };
+    desdeDireccion();
+    window.addEventListener('hashchange',desdeDireccion);
+  }
+
   // Menú móvil: se cierra al elegir una sección, con Escape o al tocar fuera
   var menu=document.querySelector('.menu');
   if(menu){

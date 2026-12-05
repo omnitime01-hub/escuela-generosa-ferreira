@@ -248,6 +248,18 @@ main:focus{outline:none}
 .post-card:hover :is(h2,h3) a{text-decoration:underline;text-decoration-thickness:2px}
 .post-card .body > p:last-child{margin:0;color:var(--text-muted)}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-3);margin:0;font-size:var(--fs-small);color:var(--text-muted)}
+.filtro{display:none;flex-wrap:wrap;align-items:center;gap:var(--s-2);margin:0 0 var(--s-8)}
+.js .filtro{display:flex}
+.filtro-label{margin-right:var(--s-2);font-weight:700}
+.filtro button{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:8px 18px;border:2px solid var(--n-500);border-radius:var(--r-pill);background:var(--surface);font:inherit;font-weight:700;color:var(--text);cursor:pointer;transition:background-color var(--t),border-color var(--t)}
+.filtro button:hover{border-color:var(--azul-700)}
+.filtro button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.filtro-n{min-width:24px;padding:0 6px;border-radius:var(--r-pill);background:var(--n-100);font-size:.875rem;text-align:center}
+.filtro button[aria-pressed="true"]{background:var(--azul-700);border-color:var(--azul-700);color:var(--white)}
+.filtro button[data-tipo="aviso"][aria-pressed="true"]{background:var(--vino-600);border-color:var(--vino-600)}
+.filtro button[data-tipo="evento"][aria-pressed="true"]{background:var(--verde-700);border-color:var(--verde-700)}
+.filtro button[aria-pressed="true"] .filtro-n{background:rgba(255,255,255,.22)}
+.post-card[hidden]{display:none}
 .tag{display:inline-flex;align-items:center;padding:3px 12px;border-radius:var(--r-pill);background:var(--azul-700);color:var(--white);font-weight:700;font-size:.875rem;line-height:1.4}
 .tag.aviso{background:var(--vino-600)}
 .tag.evento{background:var(--verde-700)}
@@ -489,7 +501,9 @@ main:focus{outline:none}
 .back:hover{border-color:var(--azul-700)}
 .post{max-width:760px;margin-top:var(--s-10)}
 .post figure{margin:0 0 var(--s-8)}
-.post figure img{display:block;width:100%;border-radius:var(--r-lg)}
+.post figure{overflow:hidden;border-radius:var(--r-lg);background:var(--n-100)}
+/* El espacio de la foto queda reservado (3:2) desde el principio, así el texto no salta mientras carga */
+.post figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 35%}
 .post-body{font-size:1.125rem}
 .post-body a{color:var(--primary);text-decoration-thickness:2px}
 .post-body h2{margin:1.6em 0 .5em;font-size:1.75rem}

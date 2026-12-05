@@ -10,7 +10,7 @@
   {%- when 'evento' -%}{%- assign icono = 'i-calendar' -%}
   {%- else -%}{%- assign icono = 'i-news' -%}
 {%- endcase %}
-<li class="post-card {{ tipo }}">
+<li class="post-card {{ tipo }}" data-tipo="{{ tipo }}">
   <div class="visual" aria-hidden="true">
     {%- if p.imagen %}
     <img src="{{ p.imagen }}" alt="" loading="lazy">

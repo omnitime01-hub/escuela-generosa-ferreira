@@ -37,6 +37,10 @@ Para corregir o borrar una noticia, se abre desde la misma lista.
 - Usar fotos de menos de 1 MB. Se pueden reducir en https://squoosh.app, que además borra la ubicación GPS que guardan algunos celulares.
 - En noticias conviene usar fotos horizontales.
 
+## Filtro de noticias
+
+Cuando hay publicaciones de al menos dos tipos (Noticia, Aviso o Evento), la página de Noticias muestra botones para ver solo un tipo. También se puede enlazar directo a un tipo: `/noticias/#avisos`, `/noticias/#eventos` o `/noticias/#noticias`.
+
 ## Aviso urgente
 
 Para avisos como "No hay clases el lunes", en Pages CMS abre **Aviso urgente**, escribe el texto, activa **Mostrar el aviso** y guarda. Aparece en una franja roja arriba de todas las páginas. Si pones una fecha en **Mostrar hasta**, el aviso se oculta solo después de ese día; si no, hay que desactivarlo a mano.

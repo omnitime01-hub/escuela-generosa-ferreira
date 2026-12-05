@@ -15,6 +15,24 @@ description: Novedades, avisos para las familias y eventos de la Escuela Generos
 <section class="section">
   <div class="wrap">
     {%- if site.posts.size > 0 %}
+    {%- comment %} Filtro por tipo: aparece solo si hay al menos dos tipos de publicación {% endcomment %}
+    {%- assign n_aviso = site.posts | where: 'categoria', 'Aviso' | size %}
+    {%- assign n_evento = site.posts | where: 'categoria', 'Evento' | size %}
+    {%- assign n_noticia = site.posts.size | minus: n_aviso | minus: n_evento %}
+    {%- assign n_tipos = 0 %}
+    {%- if n_noticia > 0 %}{% assign n_tipos = n_tipos | plus: 1 %}{% endif %}
+    {%- if n_aviso > 0 %}{% assign n_tipos = n_tipos | plus: 1 %}{% endif %}
+    {%- if n_evento > 0 %}{% assign n_tipos = n_tipos | plus: 1 %}{% endif %}
+    {%- if n_tipos > 1 %}
+    <div class="filtro" role="group" aria-labelledby="filtro-titulo" data-filtro>
+      <span class="filtro-label" id="filtro-titulo">Mostrar:</span>
+      <button type="button" data-tipo="todas" data-hash="" aria-pressed="true">Todas <span class="filtro-n">{{ site.posts.size }}</span></button>
+      {%- if n_noticia > 0 %}<button type="button" data-tipo="noticia" data-hash="noticias" data-nombre="noticias" aria-pressed="false">Noticias <span class="filtro-n">{{ n_noticia }}</span></button>{% endif %}
+      {%- if n_aviso > 0 %}<button type="button" data-tipo="aviso" data-hash="avisos" data-nombre="avisos" aria-pressed="false">Avisos <span class="filtro-n">{{ n_aviso }}</span></button>{% endif %}
+      {%- if n_evento > 0 %}<button type="button" data-tipo="evento" data-hash="eventos" data-nombre="eventos" aria-pressed="false">Eventos <span class="filtro-n">{{ n_evento }}</span></button>{% endif %}
+      <p class="sr-only" id="filtro-estado" role="status"></p>
+    </div>
+    {%- endif %}
     <ul class="cards">
       {%- for post in site.posts %}
       {% include tarjeta.html post=post nivel="h2" %}

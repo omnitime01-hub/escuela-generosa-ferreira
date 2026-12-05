@@ -18,7 +18,7 @@ layout: default
     </header>
     <div class="post">
       {%- if page.imagen %}
-      <figure><img src="{{ page.imagen }}" alt="{{ page.imagen_alt | default: '' | escape }}"></figure>
+      <figure><img src="{{ page.imagen }}" alt="{{ page.imagen_alt | default: '' | escape }}" width="1200" height="800" decoding="async" fetchpriority="high"></figure>
       {%- endif %}
       <div class="post-body">
         {{ content }}
