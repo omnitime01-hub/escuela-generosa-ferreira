@@ -14,7 +14,11 @@
 {%- elsif page.fotos and page.fotos.size > 0 %}{% assign img = page.fotos.first.imagen %}{% assign img_alt = page.fotos.first.alt | default: page.title %}{% endif %}
 {%- unless img contains '://' %}{% assign img = img | prepend: site.url %}{% endunless %}
 <meta name="description" content="{{ desc }}">
+{%- if page.noindex %}
+<meta name="robots" content="noindex">
+{%- else %}
 <link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- endif %}
 <meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:locale" content="es_DO">
@@ -163,6 +167,7 @@
   <div class="wrap f-bottom">
     <p>© {{ site.time | date: '%Y' }} {{ site.title }}</p>
     <p>Regional 08 Santiago, Distrito 02 Jánico. Código del centro 04141.</p>
+    <p><a href="{{ '/privacidad/' | relative_url }}">Privacidad</a></p>
   </div>
 </footer>
 

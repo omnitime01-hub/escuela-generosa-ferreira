@@ -240,8 +240,14 @@ layout: default
         <figcaption>Vista aérea de la escuela</figcaption>
       </figure>
       <div class="place">
-        <div class="map">
-          <iframe title="Mapa de Google con la ubicación de la Escuela Generosa Ferreira en La Arcilla, Sabana Iglesia" src="https://maps.google.com/maps?q=19.3230356,-70.7542005&amp;z=17&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map" data-mapa="https://maps.google.com/maps?q=19.3230356,-70.7542005&amp;z=17&amp;hl=es&amp;output=embed" data-mapa-titulo="Mapa de Google con la ubicación de la Escuela Generosa Ferreira en La Arcilla, Sabana Iglesia">
+          <div class="map-facade">
+            <span class="map-pin"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <p class="map-title">Calle Los Maestros No. 1, La Arcilla</p>
+            <p class="map-note">El mapa de Google se carga solo cuando lo pides. Así la página abre más rápido.</p>
+            <button class="btn" type="button" data-cargar-mapa>Mostrar el mapa</button>
+            <a class="btn map-nojs" href="https://maps.app.goo.gl/is8QzzNSZhRjQnQ76">Ver el mapa en Google Maps</a>
+          </div>
         </div>
         <div class="tile t-contact">
           <dl class="facts">
@@ -318,7 +324,7 @@ layout: default
         <p class="form-hint">Se abrirá tu correo con el mensaje listo. Solo tienes que pulsar Enviar.</p>
         {%- endif %}
         <p class="form-note" id="note" role="status"></p>
-        <p class="form-privacy">Usamos tus datos solo para comunicarnos contigo sobre la visita.</p>
+        <p class="form-privacy">Usamos tus datos solo para comunicarnos contigo sobre la visita. <a href="{{ '/privacidad/' | relative_url }}">Más sobre privacidad</a></p>
       </form>
       {%- else %}
       <div class="form">

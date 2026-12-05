@@ -148,6 +148,10 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 **Menú.** Seis enlaces: Nosotros, Niveles, Familias, Noticias, Galería y Contacto, más el botón "Agendar visita". Historia e Inclusión siguen en la portada, debajo de Nosotros.
 
+**Mapa.** Antes de cargarse es un bloque `--azul-100` con calles dibujadas en blanco, un marcador `--vino-600`, la dirección y el botón "Mostrar el mapa". Al pulsarlo se cambia por el mapa de Google.
+
+**Página 404.** El bloque azul de encabezado con "Error 404" en oro, dos botones (inicio y contacto) y cuatro enlaces en tarjetas con ícono.
+
 **Pie.** Es azul oscuro, con la greca del escudo en oro y tres columnas: escudo, secciones y contacto.
 
 **Foco.** Es un anillo de 3 px, en `--vino-600` por defecto. Cambia según el fondo:

@@ -1,0 +1,32 @@
+---
+layout: default
+title: Página no encontrada
+description: La página que buscas no existe o cambió de dirección.
+permalink: /404.html
+noindex: true
+---
+{%- assign inicio = '/' | relative_url %}
+<section class="page-head">
+  <div class="wrap">
+    <div class="tile tile-brand page-intro">
+      <p class="tile-label error-code">Error 404</p>
+      <h1>No encontramos esta página</h1>
+      <p class="lead">Puede que el enlace esté mal escrito o que la página haya cambiado de lugar. Desde aquí puedes seguir:</p>
+      <div class="cta-row">
+        <a class="btn sun" href="{{ inicio }}">Ir al inicio</a>
+        <a class="btn ghost" href="{{ inicio }}#ubicacion">Contactar a la escuela</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <ul class="lost-links">
+      <li><a href="{{ '/noticias/' | relative_url }}"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-news"/></svg></span><span><b>Noticias y avisos</b>Lo último que pasa en la escuela.</span></a></li>
+      <li><a href="{{ '/familias/' | relative_url }}"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span><b>Información para familias</b>Horario, uniforme, útiles y calendario.</span></a></li>
+      <li><a href="{{ '/galeria/' | relative_url }}"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></span><span><b>Galería de fotos</b>La vida en la escuela.</span></a></li>
+      <li><a href="{{ inicio }}#admisiones"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><span><b>Cómo inscribirse</b>Pasos y solicitud de visita.</span></a></li>
+    </ul>
+  </div>
+</section>

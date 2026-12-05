@@ -57,6 +57,18 @@
     });
   }
 
+  // Mapa: el de Google se carga solo al pedirlo (más rápido y sin enviar datos a Google antes)
+  var mapa=document.querySelector('[data-mapa]');
+  if(mapa){
+    var cargar=mapa.querySelector('[data-cargar-mapa]');
+    if(cargar) cargar.addEventListener('click',function(){
+      var fr=document.createElement('iframe');
+      fr.src=mapa.getAttribute('data-mapa'); fr.title=mapa.getAttribute('data-mapa-titulo');
+      fr.setAttribute('referrerpolicy','no-referrer-when-downgrade'); fr.setAttribute('allowfullscreen','');
+      mapa.innerHTML=''; mapa.appendChild(fr); fr.focus();
+    });
+  }
+
   // Menú móvil: se cierra al elegir una sección, con Escape o al tocar fuera
   var menu=document.querySelector('.menu');
   if(menu){

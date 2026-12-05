@@ -1,0 +1,57 @@
+---
+layout: default
+title: Privacidad
+description: Qué datos recibe la Escuela Generosa Ferreira a través de este sitio, para qué los usa y cómo pedir que los borre.
+---
+{%- include contacto.html %}
+<section class="page-head">
+  <div class="wrap">
+    <div class="tile tile-brand page-intro">
+      <h1>Privacidad</h1>
+      <p class="lead">Qué datos recibimos a través de este sitio, para qué los usamos y cómo pedir que los borremos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="post-body legal">
+      <h2>Los datos que nos envías</h2>
+      <p>Solo recibimos los datos que tú escribes en el formulario "Agenda tu visita": tu nombre, un teléfono, el nivel que te interesa y, si quieres, un mensaje.</p>
+      {%- if c_form != "" %}
+      <p>El formulario los envía con el servicio Formspree, que nos los hace llegar por correo.</p>
+      {%- elsif c_wa != "" %}
+      <p>El formulario no guarda nada en este sitio: abre WhatsApp en tu teléfono o computadora con el mensaje listo, y solo nos llega si tú lo envías.</p>
+      {%- elsif c_correo != "" %}
+      <p>El formulario no guarda nada en este sitio: abre tu correo con el mensaje listo, y solo nos llega si tú lo envías.</p>
+      {%- endif %}
+
+      <h2>Para qué los usamos</h2>
+      <p>Solo para comunicarnos contigo sobre la visita o la inscripción. No los compartimos con nadie ni los usamos para enviarte publicidad.</p>
+
+      <h2>Fotos de estudiantes</h2>
+      <ul>
+        <li>Publicamos fotos de estudiantes solo con la autorización firmada de sus familias.</li>
+        <li>Nunca ponemos el nombre completo de un niño o una niña junto a su foto.</li>
+        <li>Si quieres que retiremos una foto, pídelo y la quitamos.</li>
+      </ul>
+
+      <h2>Cookies y servicios de otras empresas</h2>
+      <p>Este sitio no usa cookies propias ni herramientas para seguir tus visitas. Algunas partes vienen de otras empresas, que pueden registrar datos técnicos de tu conexión, como la dirección IP:</p>
+      <ul>
+        <li><b>GitHub Pages</b> aloja el sitio.</li>
+        <li><b>Google Fonts</b> entrega los tipos de letra.</li>
+        <li><b>Google Maps</b> muestra el mapa, solo si pulsas "Mostrar el mapa".</li>
+        {%- if c_wa != "" %}
+        <li><b>WhatsApp</b>, si nos escribes por ahí.</li>
+        {%- endif %}
+      </ul>
+
+      <h2>Cómo pedir que borremos tus datos</h2>
+      <p>Puedes pedir en cualquier momento que borremos tus datos o una foto
+        {%- if c_correo != "" %}, escribiendo a <a href="mailto:{{ c_correo }}">{{ c_correo }}</a>{% endif %}
+        {%- if c_wa != "" %}, por <a href="https://wa.me/{{ c_wa }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}
+        {%- if c_correo != "" or c_wa != "" %} o{% else %},{% endif %} en la dirección de la escuela.</p>
+    </div>
+  </div>
+</section>
