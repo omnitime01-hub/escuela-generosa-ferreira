@@ -140,11 +140,15 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 **Botón flotante de WhatsApp.** Es una píldora verde (`--verde-700`, `--verde-800` al pasar el ratón) fija abajo a la derecha, con ícono y la palabra "WhatsApp". Solo aparece si hay número en `_config.yml`, y no se imprime.
 
-**Datos de contacto.** Solo se muestran los que existen; nunca "por confirmar". El teléfono y el correo son enlaces para llamar y escribir.
+**Datos de contacto.** Solo se muestran los que existen; nunca "por confirmar". El teléfono y el correo son enlaces para llamar y escribir. Van en un bloque blanco a todo el ancho: una columna en celular, dos desde 700 px y tres desde 1040 px. Debajo, separados por una línea, los botones Llamar, WhatsApp y Google Maps. El mapa va después, a todo el ancho (320 px de alto en celular, 380 px desde 760 px). El correo solo se corta después de la arroba.
 
-**Foto de la portada.** Ocupa el bloque a la derecha del título: la entrada de la escuela recortada para llenar el bloque, con una etiqueta blanca abajo a la izquierda con el escudo en un círculo y el texto "Te damos la bienvenida". En la portada solo van fotos sin niños. En "Dónde estamos", una vista aérea de la escuela ocupa todo el ancho (21:9 en pantallas grandes y 16:10 en el celular), con una etiqueta blanca igual.
+**Foto de la portada.** Ocupa el bloque a la derecha del título: la entrada de la escuela recortada para llenar el bloque, con una etiqueta blanca abajo a la izquierda con el escudo en un círculo y el texto "Te damos la bienvenida". En la portada solo van fotos sin niños. En la Historia, una vista aérea de la escuela va en la columna izquierda, debajo del título (4:3 en escritorio y 16:9 en celular y tableta), con la etiqueta blanca "Vista aérea de la escuela".
 
 **Página para familias.** Una cuadrícula de bloques blancos con borde, uno por tema, cada uno con su ícono en un cuadro `--azul-100`. El bloque "¿Tienes dudas?" va en `--azul-100` con el ícono en blanco. Los temas sin datos no se muestran.
+
+**Orden de la portada.** Presentación, Novedades, Niveles, Nosotros (misión, visión y valores), Inclusión, Historia, Galería, Cómo inscribirse y Contacto. Contacto va al final, justo antes del pie.
+
+**Valores.** Ocho bloques en dos columnas desde el celular y en cuatro desde 980 px. En el celular el ícono es de 36 px y el texto más pequeño.
 
 **Menú.** Seis enlaces: Nosotros, Niveles, Familias, Noticias, Galería y Contacto, más el botón "Agendar visita". Historia e Inclusión siguen en la portada, debajo de Nosotros.
 
@@ -152,7 +156,7 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 **Nombre en el celular.** Por debajo de 480 px, "Escuela" va pequeño en gris encima y "Generosa Ferreira" en una sola línea. Por debajo de 360 px, el botón del menú queda solo con el ícono.
 
-**Redes sociales.** En el pie, debajo del contacto, con el título "Síguenos" y cada red con su ícono en oro y su nombre.
+**Redes sociales.** En el pie, debajo del contacto, con el título "Síguenos" y cada red con su ícono en oro y su nombre. Facebook aparece también como botón secundario "Síguenos en Facebook" al lado de "Ver todas las noticias" y como un dato más en Contacto. En el celular, los botones del encabezado de Novedades ocupan todo el ancho.
 
 **Filtro de noticias.** En la página de Noticias, una fila de botones en forma de píldora ("Todas", "Noticias", "Avisos", "Eventos") con el número de publicaciones de cada tipo. El elegido se rellena con el color de su tipo: azul, vino o verde. Solo aparece si hay al menos dos tipos publicados.
 

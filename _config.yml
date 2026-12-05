@@ -24,7 +24,7 @@ contacto:
 # Redes sociales de la escuela: pegar la dirección completa de cada página.
 # Las que queden vacías no se muestran en el pie.
 redes:
-  facebook: ""     # Ejemplo: "https://www.facebook.com/nombre-de-la-pagina"
+  facebook: "https://www.facebook.com/profile.php?id=61593533740851"
   instagram: ""    # Ejemplo: "https://www.instagram.com/usuario"
   youtube: ""
   tiktok: ""

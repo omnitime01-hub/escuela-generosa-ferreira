@@ -55,14 +55,14 @@ Los documentos se guardan en `assets/documentos/` (PDF o Word). Nunca deben llev
 
 Estos datos se cambian en `_config.yml`, en el bloque `contacto` (se puede editar desde GitHub con el lápiz). Lo que quede entre comillas vacías (`""`) no se muestra en el sitio.
 
-- `telefono`: como se lee, por ejemplo `"809-555-1234"`. Aparece en Ubicación y en el pie, y en el celular se puede tocar para llamar.
+- `telefono`: como se lee, por ejemplo `"809-555-1234"`. Aparece en Contacto y en el pie, y en el celular se puede tocar para llamar.
 - `whatsapp`: solo números, por ejemplo `"8095551234"`. Activa el botón verde flotante de WhatsApp.
 - `correo` y `horario`.
 - `formulario`: dirección de un formulario de [Formspree](https://formspree.io) (tiene un plan gratuito). Si está, las solicitudes de visita llegan por correo.
 
 El formulario "Agenda tu visita" envía por Formspree si hay `formulario`; si no, abre WhatsApp con el mensaje listo; si no hay WhatsApp, abre el correo. Si no hay ninguno de los tres, en su lugar se muestra un bloque que invita a visitar la escuela.
 
-`redes` tiene las direcciones de Facebook, Instagram, YouTube y TikTok de la escuela. Las que tengan dirección aparecen en el pie, bajo "Síguenos".
+`redes` tiene las direcciones de Facebook, Instagram, YouTube y TikTok de la escuela. Las que tengan dirección aparecen en el pie, bajo "Síguenos". Facebook aparece además junto a las Novedades de la portada ("Síguenos en Facebook") y en Contacto.
 
 `comienzos` es el texto de "Nuestros comienzos" en la Historia. Vacío, no se muestra.
 
@@ -77,9 +77,9 @@ Los cambios en `_config.yml` tardan uno o dos minutos en verse en el sitio.
 - `DESIGN.md`: colores, tipografía, espaciado y componentes del sitio. Los valores están como variables CSS al principio de `estilos.css`. Conviene usarlos en lugar de colores o medidas sueltas.
 - Al compartir un enlace en WhatsApp o Facebook se ve la foto de la noticia, la portada del álbum o, en las demás páginas, `assets/compartir.jpg` (1200 × 630). Los íconos son `favicon.png` y `apple-touch-icon.png`, sacados de `logo.webp`.
 - `familias/index.html`: página para familias. Sus datos están en `_data/familias.yml`, que edita Pages CMS (guarda solo los campos declarados en `.pages.yml`; si se agrega un campo al archivo, hay que declararlo también allí).
-- La foto de la portada es `assets/img/entrada.jpg`, la entrada de la escuela, sin personas. La vista aérea de "Dónde estamos" es `assets/img/vista-aerea.jpg`.
+- La foto de la portada es `assets/img/entrada.jpg`, la entrada de la escuela, sin personas. La vista aérea de la Historia es `assets/img/vista-aerea.jpg`.
 - `privacidad/index.html`: qué datos recibe la escuela por el sitio y cómo pedir que se borren. Si se agrega un servicio nuevo (por ejemplo, estadísticas de visitas), hay que nombrarlo ahí.
 - `404.html`: la página que se ve cuando un enlace no existe.
-- El mapa de Google de "Dónde estamos" se carga solo al pulsar "Mostrar el mapa" (`assets/js/sitio.js`). Sin JavaScript, el bloque enlaza a Google Maps.
+- El mapa de Google de Contacto se carga solo al pulsar "Mostrar el mapa" (`assets/js/sitio.js`). Sin JavaScript, el bloque enlaza a Google Maps.
 - `.pages.yml`: formularios de Pages CMS (noticias y galería) y sus dos carpetas de fotos.
 - Si se conecta un dominio propio: en `_config.yml` cambiar `url` y dejar `baseurl: ""`, y en `.pages.yml` quitar `/escuela-generosa-ferreira` de los dos `output`. Las fotos ya publicadas guardan la ruta antigua, así que también hay que corregirla en `_posts/` y `_galeria/`.

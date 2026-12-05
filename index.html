@@ -37,7 +37,7 @@ layout: default
         <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
         <p class="tile-title">La Arcilla, Sabana Iglesia</p>
         <p>Calle Los Maestros No. 1, Santiago.</p>
-        <a href="#ubicacion">Ver en el mapa</a>
+        <a href="#mapa">Ver en el mapa</a>
       </div>
     </div>
   </section>
@@ -47,7 +47,13 @@ layout: default
     <div class="wrap">
       <header class="sec-head row">
         <h2>Novedades</h2>
-        <a class="btn alt" href="{{ '/noticias/' | relative_url }}">Ver todas las noticias</a>
+        <div class="cta-row">
+          {%- assign fb = site.redes.facebook | strip %}
+          {%- if fb != "" %}
+          <a class="btn alt" href="{{ fb }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg>Síguenos en Facebook</a>
+          {%- endif %}
+          <a class="btn" href="{{ '/noticias/' | relative_url }}">Ver todas las noticias</a>
+        </div>
       </header>
       <ul class="cards">
         {%- for post in site.posts limit:3 %}
@@ -114,7 +120,6 @@ layout: default
         <h2>Lo que creemos sobre educar</h2>
         <div>
           <p class="intro">Somos una escuela pública, gerenciada por convenio entre el MINERD y las Hermanas de la Caridad del Cardenal Sancha. Educamos con inspiración cristiana y creemos que cada estudiante, con su talento único, tiene un lugar aquí.</p>
-          <p class="note">Texto redactado a partir de la presentación del centro; la directora puede ajustarlo con sus propias palabras.</p>
         </div>
       </header>
       <div class="mv">
@@ -171,6 +176,10 @@ layout: default
         <header class="history-head">
           <h2>Nuestra historia</h2>
           <p>Como las marcas de estatura en la pared: lo más reciente, más alto.</p>
+          <figure class="aerial">
+            <img src="{{ '/assets/img/vista-aerea.jpg' | relative_url }}" alt="Vista aérea de la escuela: pabellones de aulas de un piso, de paredes amarillas, unidos por un pasillo techado central, con palmeras, patios y árboles alrededor." width="1152" height="669" loading="lazy" decoding="async">
+            <figcaption>Vista aérea de la escuela</figcaption>
+          </figure>
         </header>
         <ol class="chart">
           <li class="mark">
@@ -229,54 +238,6 @@ layout: default
   {%- endif %}
 
   {%- include contacto.html %}
-  <section class="section" id="ubicacion">
-    <div class="wrap">
-      <header class="sec-head">
-        <h2>Dónde estamos</h2>
-        <p class="intro">Te esperamos en el barrio La Arcilla, en Sabana Iglesia, Santiago.</p>
-      </header>
-      <figure class="aerial">
-        <img src="{{ '/assets/img/vista-aerea.jpg' | relative_url }}" alt="Vista aérea de la escuela: pabellones de aulas de un piso, de paredes amarillas, unidos por un pasillo techado central, con palmeras, patios y árboles alrededor." width="1152" height="669" loading="lazy" decoding="async">
-        <figcaption>Vista aérea de la escuela</figcaption>
-      </figure>
-      <div class="place">
-        <div class="map" data-mapa="https://maps.google.com/maps?q=19.3230356,-70.7542005&amp;z=17&amp;hl=es&amp;output=embed" data-mapa-titulo="Mapa de Google con la ubicación de la Escuela Generosa Ferreira en La Arcilla, Sabana Iglesia">
-          <div class="map-facade">
-            <span class="map-pin"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
-            <p class="map-title">Calle Los Maestros No. 1, La Arcilla</p>
-            <p class="map-note">El mapa de Google se carga solo cuando lo pides. Así la página abre más rápido.</p>
-            <button class="btn" type="button" data-cargar-mapa>Mostrar el mapa</button>
-            <a class="btn map-nojs" href="https://maps.app.goo.gl/is8QzzNSZhRjQnQ76">Ver el mapa en Google Maps</a>
-          </div>
-        </div>
-        <div class="tile t-contact">
-          <dl class="facts">
-            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>Dirección</dt><dd>Calle Los Maestros No. 1, barrio La Arcilla, Sabana Iglesia, Santiago</dd></div>
-            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>Horario</dt><dd>Jornada Escolar Extendida.{% if c_horario != "" %} Horario: {{ c_horario }}{% assign ult = c_horario | slice: -1 %}{% unless ult == "." %}.{% endunless %}{% endif %}</dd></div>
-            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>Dirección del centro</dt><dd>Alexandra Tavares, directora</dd></div>
-            {%- if c_tel != "" %}
-            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>{% if c_wa == c_tel_num %}Teléfono y WhatsApp{% else %}Teléfono{% endif %}</dt><dd><a href="{{ c_tel_href }}">{{ c_tel }}</a>{% if c_wa == c_tel_num %}<span class="dd-sep" aria-hidden="true"> · </span><a href="https://wa.me/{{ c_wa }}" target="_blank" rel="noopener">Escribir por WhatsApp</a>{% endif %}</dd></div>
-            {%- endif %}
-            {%- if c_wa != "" and c_wa != c_tel_num %}
-            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>WhatsApp</dt><dd><a href="https://wa.me/{{ c_wa }}" target="_blank" rel="noopener">Escribir por WhatsApp</a></dd></div>
-            {%- endif %}
-            {%- if c_correo != "" %}
-            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>Correo</dt><dd><a href="mailto:{{ c_correo }}">{{ c_correo }}</a></dd></div>
-            {%- endif %}
-            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg></span>Regional y distrito</dt><dd>Regional 08 Santiago, Distrito 02 Jánico. Código del centro 04141.</dd></div>
-          </dl>
-          <div class="cta-row">
-            {%- if c_tel != "" %}
-            <a class="btn" href="{{ c_tel_href }}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Llamar a la escuela</a>
-            {%- endif %}
-            <a class="btn{% if c_tel != "" %} alt{% endif %}" href="https://maps.app.goo.gl/is8QzzNSZhRjQnQ76">Abrir en Google Maps</a>
-            <a class="btn alt" href="#admisiones">Agendar una visita</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section band band-tint" id="admisiones">
     <div class="wrap admission">
       <div>
@@ -334,5 +295,53 @@ layout: default
         <a class="btn" href="https://maps.app.goo.gl/is8QzzNSZhRjQnQ76">Cómo llegar</a>
       </div>
       {%- endif %}
+    </div>
+  </section>
+
+  <section class="section" id="ubicacion">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2>Contacto</h2>
+        <p class="intro">Te esperamos en el barrio La Arcilla, en Sabana Iglesia, Santiago. Llámanos, escríbenos o pasa a conocernos.</p>
+      </header>
+      <div class="place">
+        <div class="tile t-contact">
+          <dl class="facts facts-grid">
+            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>Dirección</dt><dd>Calle Los Maestros No. 1, barrio La Arcilla, Sabana Iglesia, Santiago</dd></div>
+            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>Horario</dt><dd>Jornada Escolar Extendida.{% if c_horario != "" %} Horario: {{ c_horario }}{% assign ult = c_horario | slice: -1 %}{% unless ult == "." %}.{% endunless %}{% endif %}</dd></div>
+            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>Dirección del centro</dt><dd>Alexandra Tavares, directora</dd></div>
+            {%- if c_tel != "" %}
+            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>{% if c_wa == c_tel_num %}Teléfono y WhatsApp{% else %}Teléfono{% endif %}</dt><dd><a href="{{ c_tel_href }}">{{ c_tel }}</a>{% if c_wa == c_tel_num %}<span class="dd-sep" aria-hidden="true"> · </span><a href="https://wa.me/{{ c_wa }}" target="_blank" rel="noopener">Escribir por WhatsApp</a>{% endif %}</dd></div>
+            {%- endif %}
+            {%- if c_wa != "" and c_wa != c_tel_num %}
+            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>WhatsApp</dt><dd><a href="https://wa.me/{{ c_wa }}" target="_blank" rel="noopener">Escribir por WhatsApp</a></dd></div>
+            {%- endif %}
+            {%- if c_correo != "" %}
+            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>Correo</dt><dd><a href="mailto:{{ c_correo }}">{{ c_correo | replace: "@", "@<wbr>" }}</a></dd></div>
+            {%- endif %}
+            {%- if c_fb != "" %}
+            <div><dt><span class="f-ico"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></span>Facebook</dt><dd><a href="{{ c_fb }}" target="_blank" rel="noopener">Escuela Generosa Ferreira</a></dd></div>
+            {%- endif %}
+          </dl>
+          <div class="cta-row">
+            {%- if c_tel != "" %}
+            <a class="btn" href="{{ c_tel_href }}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Llamar a la escuela</a>
+            {%- endif %}
+            {%- if c_wa != "" %}
+            <a class="btn btn-wa" href="https://wa.me/{{ c_wa }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Escribir por WhatsApp</a>
+            {%- endif %}
+            <a class="btn alt" href="https://maps.app.goo.gl/is8QzzNSZhRjQnQ76">Abrir en Google Maps</a>
+          </div>
+        </div>
+        <div class="map" id="mapa" data-mapa="https://maps.google.com/maps?q=19.3230356,-70.7542005&amp;z=17&amp;hl=es&amp;output=embed" data-mapa-titulo="Mapa de Google con la ubicación de la Escuela Generosa Ferreira en La Arcilla, Sabana Iglesia">
+          <div class="map-facade">
+            <span class="map-pin"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <p class="map-title">Calle Los Maestros No. 1, La Arcilla</p>
+            <p class="map-note">El mapa de Google se carga solo cuando lo pides. Así la página abre más rápido.</p>
+            <button class="btn" type="button" data-cargar-mapa>Mostrar el mapa</button>
+            <a class="btn map-nojs" href="https://maps.app.goo.gl/is8QzzNSZhRjQnQ76">Ver el mapa en Google Maps</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
