@@ -10,6 +10,10 @@ baseurl: "/escuela-generosa-ferreira"
 
 timezone: America/Santo_Domingo
 
+# Crea sitemap.xml y robots.txt para los buscadores (GitHub Pages lo incluye).
+plugins:
+  - jekyll-sitemap
+
 # Datos de contacto. Lo que quede vacío ("") no se muestra en el sitio.
 contacto:
   telefono: "809-587-1519"     # Como se lee. Ejemplo: "809-555-1234"

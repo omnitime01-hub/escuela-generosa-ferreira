@@ -462,7 +462,9 @@ main:focus{outline:none}
 @media (min-width:1081px){.footer-grid{grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:var(--s-12)}}
 
 /* ---------- Botón flotante de WhatsApp ---------- */
-.wa-float{position:fixed;right:16px;bottom:16px;z-index:45;display:inline-flex;align-items:center;gap:var(--s-2);min-height:52px;padding:10px 20px 10px 16px;border-radius:var(--r-pill);background:var(--verde-700);color:var(--white);font-family:var(--font-display);font-weight:700;font-size:1.0625rem;text-decoration:none;box-shadow:var(--shadow-pop);transition:background-color var(--t)}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:45;display:inline-flex;align-items:center;gap:var(--s-2);min-height:52px;padding:10px 20px 10px 16px;border-radius:var(--r-pill);background:var(--verde-700);color:var(--white);font-family:var(--font-display);font-weight:700;font-size:1.0625rem;text-decoration:none;box-shadow:var(--shadow-pop);transition:background-color var(--t),opacity var(--t),transform var(--t),visibility var(--t)}
+/* Se oculta mientras se ve otro botón de WhatsApp o el pie, para no tapar nada */
+.wa-float.oculto{opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none}
 .wa-float .icon{width:26px;height:26px}
 .wa-float:hover{background:var(--verde-800)}
 .wa-float:focus-visible{outline:3px solid var(--oro-500);outline-offset:3px}
@@ -525,6 +527,12 @@ main:focus{outline:none}
 .post-body li{margin:.3em 0}
 .post-body img{border-radius:var(--r-md)}
 .post-body blockquote{margin:1.5em 0;padding-left:var(--s-5);border-left:4px solid var(--oro-500);font-family:var(--font-display);font-size:1.25rem;line-height:1.45;color:var(--primary)}
+.share{margin-top:var(--s-12);padding:var(--s-6);border-radius:var(--r-xl);background:var(--azul-100)}
+.share-title{margin:0;font-size:1.375rem}
+.share p{margin:var(--s-2) 0 var(--s-5);color:var(--text)}
+[data-copiar]{display:none}
+.js [data-copiar]{display:inline-flex}
+@media (max-width:519px){.share{padding:var(--s-5)}.share .btn{flex:1 1 100%;padding-inline:var(--s-4)}}
 .post-foot{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-12);padding-top:var(--s-8);border-top:1px solid var(--border)}
 
 /* ---------- Galería ---------- */

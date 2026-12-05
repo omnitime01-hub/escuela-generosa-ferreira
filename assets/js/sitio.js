@@ -110,6 +110,52 @@
     document.addEventListener('click',function(e){ if(menu.open&&!menu.contains(e.target)){ menu.open=false; } });
   }
 
+  // Botón flotante de WhatsApp: se oculta mientras se ve otro botón de WhatsApp o el pie
+  var flotante=document.querySelector('.wa-float');
+  if(flotante&&'IntersectionObserver' in window){
+    var zonas=document.querySelectorAll('#visit, .t-contact, .info-help, .share, .site-footer'), vistas=[];
+    if(zonas.length){
+      var ioWa=new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          var i=vistas.indexOf(e.target);
+          if(e.isIntersecting&&i<0) vistas.push(e.target);
+          if(!e.isIntersecting&&i>=0) vistas.splice(i,1);
+        });
+        flotante.classList.toggle('oculto',vistas.length>0);
+      });
+      zonas.forEach(function(z){ ioWa.observe(z); });
+    }
+  }
+
+  // Noticias: copiar el enlace para compartirlo
+  function copiarViejo(valor){
+    // Respaldo para navegadores que no dejan usar el portapapeles moderno
+    return new Promise(function(ok,no){
+      var t=document.createElement('textarea'), hecho=false;
+      t.value=valor; t.setAttribute('readonly',''); t.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(t); t.select();
+      try{ hecho=document.execCommand('copy'); }catch(e){}
+      t.remove(); if(hecho){ ok(); } else { no(); }
+    });
+  }
+  function copiar(valor){
+    if(navigator.clipboard&&window.isSecureContext){
+      return navigator.clipboard.writeText(valor).catch(function(){ return copiarViejo(valor); });
+    }
+    return copiarViejo(valor);
+  }
+  document.querySelectorAll('[data-copiar]').forEach(function(b){
+    var texto=b.querySelector('span'), original=texto.textContent, espera;
+    function avisar(msj){
+      texto.textContent=msj; b.focus();
+      clearTimeout(espera);
+      espera=setTimeout(function(){ texto.textContent=original; },2500);
+    }
+    b.addEventListener('click',function(){
+      copiar(b.getAttribute('data-copiar')).then(function(){ avisar('¡Enlace copiado!'); },function(){ avisar('No se pudo copiar'); });
+    });
+  });
+
   // Galería: visor de fotos. Sin JavaScript, cada miniatura abre la foto sola.
   var grid=document.querySelector('[data-visor]'), visor=document.getElementById('visor');
   if(grid&&visor&&typeof visor.showModal==='function'){

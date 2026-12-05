@@ -138,7 +138,7 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 **Formulario de visita.** Debajo del botón van una línea que explica qué pasa al enviar y otra sobre el uso de los datos. Si envía por WhatsApp, el botón es verde (`--verde-700`) con el ícono de WhatsApp. Mientras envía, el botón queda desactivado y el aviso dice "Enviando…".
 
-**Botón flotante de WhatsApp.** Es una píldora verde (`--verde-700`, `--verde-800` al pasar el ratón) fija abajo a la derecha, con ícono y la palabra "WhatsApp". Solo aparece si hay número en `_config.yml`, y no se imprime.
+**Botón flotante de WhatsApp.** Es una píldora verde (`--verde-700`, `--verde-800` al pasar el ratón) fija abajo a la derecha, con ícono y la palabra "WhatsApp". Solo aparece si hay número en `_config.yml`, y no se imprime. Se desvanece (baja 16 px y se vuelve transparente) mientras en pantalla hay otro botón de WhatsApp o el pie, para no tapar nada.
 
 **Datos de contacto.** Solo se muestran los que existen; nunca "por confirmar". El teléfono y el correo son enlaces para llamar y escribir. Van en un bloque blanco a todo el ancho: una columna en celular, dos desde 700 px y tres desde 1040 px. Debajo, separados por una línea, los botones Llamar, WhatsApp y Google Maps. El mapa va después, a todo el ancho (320 px de alto en celular, 380 px desde 760 px). El correo solo se corta después de la arroba.
 
@@ -159,6 +159,10 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 **Redes sociales.** En el pie, debajo del contacto, con el título "Síguenos" y cada red con su ícono en oro y su nombre. Facebook aparece también como botón secundario "Síguenos en Facebook" al lado de "Ver todas las noticias" y como un dato más en Contacto. En el celular, los botones del encabezado de Novedades ocupan todo el ancho.
 
 **Filtro de noticias.** En la página de Noticias, una fila de botones en forma de píldora ("Todas", "Noticias", "Avisos", "Eventos") con el número de publicaciones de cada tipo. El elegido se rellena con el color de su tipo: azul, vino o verde. Solo aparece si hay al menos dos tipos publicados.
+
+**Compartir una noticia.** Al final de cada noticia, un bloque `--azul-100` con radio `--r-xl` (32 px), el título "Comparte esta noticia", una línea de explicación y dos botones: "Compartir por WhatsApp" (verde, con ícono) y "Copiar enlace" (secundario, con ícono de enlace). Al copiar, el botón dice "¡Enlace copiado!" por 2,5 segundos. Sin JavaScript solo aparece el de WhatsApp. En el celular, los dos botones ocupan todo el ancho.
+
+**Escudo.** En la cabecera y el pie se ve a 48 px y en la etiqueta de la portada a 40 px. Se usan copias de 96 y 144 px, nunca el original de 1024 px.
 
 **Foto principal de una noticia.** Siempre en proporción 3:2, recortada para llenar el espacio, así el texto no se mueve mientras carga.
 

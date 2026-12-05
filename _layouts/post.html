@@ -23,6 +23,15 @@ layout: default
       <div class="post-body">
         {{ content }}
       </div>
+      {%- capture texto_wa %}{{ page.title }} - {{ site.title }}: {{ page.url | absolute_url }}{% endcapture %}
+      <aside class="share" aria-labelledby="compartir-titulo">
+        <h2 class="share-title" id="compartir-titulo">Comparte esta noticia</h2>
+        <p>Envíala al grupo de WhatsApp del curso o a otras familias.</p>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/?text={{ texto_wa | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Compartir por WhatsApp</a>
+          <button class="btn alt" type="button" data-copiar="{{ page.url | absolute_url }}"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span aria-live="polite">Copiar enlace</span></button>
+        </div>
+      </aside>
       <footer class="post-foot">
         <a class="btn alt" href="{{ '/noticias/' | relative_url }}">Ver todas las noticias</a>
         <a class="btn" href="{{ '/' | relative_url }}#admisiones">Agendar una visita</a>
