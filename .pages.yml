@@ -202,3 +202,32 @@ content:
             options:
               media: documentos
               extensions: [pdf, doc, docx]
+
+  # Aviso urgente que aparece arriba de todas las páginas, por ejemplo "No hay clases el lunes".
+  - name: aviso
+    label: Aviso urgente
+    type: file
+    path: _data/aviso.yml
+    format: yaml
+    fields:
+      - name: activo
+        label: Mostrar el aviso
+        description: Actívalo para que el aviso aparezca arriba de todas las páginas. Desactívalo cuando ya no haga falta.
+        type: boolean
+        default: false
+      - name: texto
+        label: Texto del aviso
+        description: Corto y claro. Por ejemplo, "No hay clases el lunes 8 de diciembre por el feriado".
+        type: string
+        options:
+          maxlength: 160
+      - name: enlace
+        label: Enlace para ver más (opcional)
+        description: Si hay una noticia con los detalles, pega aquí su dirección completa.
+        type: string
+      - name: hasta
+        label: Mostrar hasta (opcional)
+        description: Después de esta fecha el aviso se oculta solo.
+        type: date
+        options:
+          format: yyyy-MM-dd

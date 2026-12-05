@@ -37,6 +37,10 @@ Para corregir o borrar una noticia, se abre desde la misma lista.
 - Usar fotos de menos de 1 MB. Se pueden reducir en https://squoosh.app, que además borra la ubicación GPS que guardan algunos celulares.
 - En noticias conviene usar fotos horizontales.
 
+## Aviso urgente
+
+Para avisos como "No hay clases el lunes", en Pages CMS abre **Aviso urgente**, escribe el texto, activa **Mostrar el aviso** y guarda. Aparece en una franja roja arriba de todas las páginas. Si pones una fecha en **Mostrar hasta**, el aviso se oculta solo después de ese día; si no, hay que desactivarlo a mano.
+
 ## Información para familias
 
 La página `/familias/` muestra el horario, el uniforme, la lista de útiles, el calendario escolar y documentos para descargar. Se edita en Pages CMS, en **Información para familias**. Lo que quede vacío no se muestra. El horario general sale de `_config.yml`.
@@ -53,6 +57,8 @@ Estos datos se cambian en `_config.yml`, en el bloque `contacto` (se puede edita
 - `formulario`: dirección de un formulario de [Formspree](https://formspree.io) (tiene un plan gratuito). Si está, las solicitudes de visita llegan por correo.
 
 El formulario "Agenda tu visita" envía por Formspree si hay `formulario`; si no, abre WhatsApp con el mensaje listo; si no hay WhatsApp, abre el correo. Si no hay ninguno de los tres, en su lugar se muestra un bloque que invita a visitar la escuela.
+
+`redes` tiene las direcciones de Facebook, Instagram, YouTube y TikTok de la escuela. Las que tengan dirección aparecen en el pie, bajo "Síguenos".
 
 `comienzos` es el texto de "Nuestros comienzos" en la Historia. Vacío, no se muestra.
 

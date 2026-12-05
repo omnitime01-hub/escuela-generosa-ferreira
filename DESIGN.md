@@ -148,6 +148,12 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 **Menú.** Seis enlaces: Nosotros, Niveles, Familias, Noticias, Galería y Contacto, más el botón "Agendar visita". Historia e Inclusión siguen en la portada, debajo de Nosotros.
 
+**Aviso urgente.** Franja `--vino-600` con texto blanco, arriba de la cabecera y en todas las páginas. Lleva una campana en `--oro-500`, la palabra "Aviso:" en negrita y, si hay, el enlace "Ver más".
+
+**Nombre en el celular.** Por debajo de 480 px, "Escuela" va pequeño en gris encima y "Generosa Ferreira" en una sola línea. Por debajo de 360 px, el botón del menú queda solo con el ícono.
+
+**Redes sociales.** En el pie, debajo del contacto, con el título "Síguenos" y cada red con su ícono en oro y su nombre.
+
 **Mapa.** Antes de cargarse es un bloque `--azul-100` con calles dibujadas en blanco, un marcador `--vino-600`, la dirección y el botón "Mostrar el mapa". Al pulsarlo se cambia por el mapa de Google.
 
 **Página 404.** El bloque azul de encabezado con "Error 404" en oro, dos botones (inicio y contacto) y cuatro enlaces en tarjetas con ícono.

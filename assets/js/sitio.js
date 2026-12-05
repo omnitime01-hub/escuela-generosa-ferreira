@@ -12,6 +12,13 @@
     }
   }
 
+  // Aviso urgente: deja de mostrarse después de su fecha, aunque el sitio no se haya vuelto a publicar
+  var aviso=document.querySelector('.aviso-urgente[data-hasta]');
+  if(aviso){
+    var d=new Date(), hoy=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    if(hoy>aviso.getAttribute('data-hasta')) aviso.remove();
+  }
+
   // Formulario de visitas
   var f=document.getElementById('visit'), note=document.getElementById('note');
   if(f&&note){

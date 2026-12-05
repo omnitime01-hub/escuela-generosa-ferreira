@@ -77,15 +77,32 @@
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
   <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 3 3 6l1.8 4.2L7 9.4V21h10V9.4l2.2.8L21 6l-5.5-3a3.5 3.5 0 0 1-7 0z"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3a5 5 0 0 0 5 5"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
 </svg>
 
+{%- assign aviso = site.data.aviso %}
+{%- assign aviso_texto = aviso.texto | strip %}
+{%- assign aviso_hasta = aviso.hasta | default: '' | date: '%Y-%m-%d' %}
+{%- assign hoy = site.time | date: '%Y-%m-%d' %}
+{%- if aviso.activo and aviso_texto != "" %}{% if aviso_hasta == "" or aviso_hasta >= hoy %}
+<div class="aviso-urgente" role="region" aria-label="Aviso importante"{% if aviso_hasta != "" %} data-hasta="{{ aviso_hasta }}"{% endif %}>
+  <div class="wrap">
+    <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>
+    <p><b>Aviso:</b> {{ aviso_texto | escape }}{% assign aviso_enlace = aviso.enlace | strip %}{% if aviso_enlace != "" %} <a href="{{ aviso_enlace }}">Ver más</a>{% endif %}</p>
+  </div>
+</div>
+{%- endif %}{% endif %}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="{{ inicio }}">
       <img class="logo" src="{{ '/logo.webp' | relative_url }}" alt="" width="48" height="48">
       <span class="brand-text">
-        <span class="brand-name">{{ site.title }}</span>
+        {%- assign nombre = site.title | split: ' ' %}
+        <span class="brand-name"><span class="bn-1">{{ nombre.first }}</span> <span class="bn-2">{{ site.title | remove_first: nombre.first | strip }}</span></span>
         <span class="brand-sub">Inicial y Primaria en Sabana Iglesia</span>
       </span>
     </a>
@@ -99,7 +116,7 @@
       <a class="btn" href="{{ inicio }}#admisiones">Agendar visita</a>
     </nav>
     <details class="menu">
-      <summary><svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>Menú</summary>
+      <summary><svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg><span class="menu-label">Menú</span></summary>
       <nav aria-label="Principal móvil">
         <a href="{{ inicio }}#nosotros">Nosotros</a>
         <a href="{{ inicio }}#niveles">Niveles</a>
@@ -162,6 +179,18 @@
         {%- endif %}
         <li><a href="https://maps.app.goo.gl/is8QzzNSZhRjQnQ76">Abrir en Google Maps</a></li>
       </ul>
+      {%- assign redes = site.redes %}
+      {%- capture lista_redes %}
+        {%- if redes.facebook and redes.facebook != "" %}<li><a href="{{ redes.facebook }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a></li>{% endif %}
+        {%- if redes.instagram and redes.instagram != "" %}<li><a href="{{ redes.instagram }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>{% endif %}
+        {%- if redes.youtube and redes.youtube != "" %}<li><a href="{{ redes.youtube }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a></li>{% endif %}
+        {%- if redes.tiktok and redes.tiktok != "" %}<li><a href="{{ redes.tiktok }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></li>{% endif %}
+      {%- endcapture %}
+      {%- assign lista_redes = lista_redes | strip %}
+      {%- if lista_redes != "" %}
+      <h2 class="f-sub">Síguenos</h2>
+      <ul class="redes">{{ lista_redes }}</ul>
+      {%- endif %}
     </div>
   </div>
   <div class="wrap f-bottom">

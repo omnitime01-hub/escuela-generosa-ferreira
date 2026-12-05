@@ -21,6 +21,14 @@ contacto:
   # llegarán por correo. Si queda vacío, el formulario envía por WhatsApp o, si no hay, por correo.
   formulario: ""
 
+# Redes sociales de la escuela: pegar la dirección completa de cada página.
+# Las que queden vacías no se muestran en el pie.
+redes:
+  facebook: ""     # Ejemplo: "https://www.facebook.com/nombre-de-la-pagina"
+  instagram: ""    # Ejemplo: "https://www.instagram.com/usuario"
+  youtube: ""
+  tiktok: ""
+
 # Texto de "Nuestros comienzos" en la Historia. Vacío: no se muestra.
 comienzos: ""
 markdown: kramdown
