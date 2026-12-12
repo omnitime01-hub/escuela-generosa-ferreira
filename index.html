@@ -143,6 +143,30 @@ layout: default
         <li><span class="v-ico"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span><b>Respeto</b><span>Cuidamos a los demás y a lo que compartimos.</span></li>
         <li><span class="v-ico"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><b>Orden y disciplina</b><span>Un ambiente ordenado para aprender mejor.</span></li>
       </ul>
+      <div class="about-extra">
+        <article class="tile about-card">
+          <h3 class="info-head"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg></span>La escuela en cifras</h3>
+          <dl class="nums">
+            <div><dt>1945</dt><dd>año en que nace la escuela</dd></div>
+            <div><dt>22</dt><dd>aulas en seis pabellones</dd></div>
+            <div><dt>+30</dt><dd>docentes y especialistas</dd></div>
+            <div><dt>≈450</dt><dd>estudiantes de Inicial y Primaria</dd></div>
+          </dl>
+          <p class="about-note">También tenemos biblioteca, comedor escolar, salón de usos múltiples y sala de orientación.</p>
+        </article>
+        <article class="tile about-card">
+          <h3 class="info-head"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></span>Logros recientes</h3>
+          <ul class="wins">
+            <li>Primer y segundo lugar en las olimpiadas distritales de Lengua Española, Matemática y Ciencias de la Naturaleza, con pase a la etapa regional.</li>
+            <li>Segundo lugar regional de nuestra banda de música.</li>
+            <li>Segundo lugar en el Festival de Lectura 2026 del primer ciclo.</li>
+            <li>Docentes formados en Alfabetización Oportuna, Crece Primaria y Educación Inclusiva.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="cta-row team-link">
+        <a class="btn" href="{{ '/equipo/' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Conoce a nuestro equipo</a>
+      </div>
     </div>
   </section>
 
@@ -180,10 +204,14 @@ layout: default
             <figcaption>Vista aérea de la escuela</figcaption>
           </figure>
         </header>
-        <ol class="chart">
+        <ol class="chart" id="linea-historia">
           <li class="mark">
             <h3 class="when">2026-2027</h3>
             <p>Abre el Aula de Apoyo para estudiantes del segundo ciclo de Primaria que necesitan acompañamiento adicional y personalizado.</p>
+          </li>
+          <li class="mark">
+            <h3 class="when">Junio de 2026</h3>
+            <p>La maestra Alexandra Tavares Canela asume la dirección, tras la jubilación de la Lic. Fabia Altagracia Luna Fernández. El convenio con las Hermanas de la Caridad del Cardenal Sancha sigue vigente.</p>
           </li>
           <li class="mark">
             <h3 class="when">31 de enero de 2024</h3>
@@ -193,6 +221,22 @@ layout: default
             <h3 class="when">2021</h3>
             <p>La escuela es elegida para el Plan Piloto Nacional de Escuelas Inclusivas. Los docentes se capacitan durante dos años en <abbr title="Trastorno del Espectro Autista">TEA</abbr>, <abbr title="Discapacidad Intelectual">DI</abbr>, <abbr title="Diseño Universal para el Aprendizaje">DUA</abbr> y ajustes curriculares.</p>
           </li>
+          <li class="mark">
+            <h3 class="when">2017-2018</h3>
+            <p>Abre el grado de Kínder, con 29 niños de cuatro años. Al año siguiente el Ministerio de Educación lo asume.</p>
+          </li>
+          <li class="mark">
+            <h3 class="when">2010 a 2014</h3>
+            <p>Se construye el pabellón del Nivel Inicial y la escuela entra, grado a grado, en la Jornada Escolar Extendida. En octubre de 2014 se inauguran nuevas aulas, el comedor y el salón de actos.</p>
+          </li>
+          <li class="mark">
+            <h3 class="when">1995</h3>
+            <p>La escuela se traslada a su lugar actual, en la calle Los Maestros n.º 1 del barrio La Arcilla, gracias a las gestiones de Don Juan Hernández y Doña Generosa Ferreira.</p>
+          </li>
+          <li class="mark">
+            <h3 class="when">1976</h3>
+            <p>A pedido de Doña Generosa Ferreira llegan las Hermanas de la Caridad del Cardenal Sancha, que asumen la dirección de la escuela el 17 de marzo.</p>
+          </li>
           {%- assign comienzos = site.comienzos | strip %}
           {%- if comienzos != "" %}
           <li class="mark">
@@ -201,6 +245,25 @@ layout: default
           </li>
           {%- endif %}
         </ol>
+        <button class="btn alt chart-more" type="button" aria-controls="linea-historia" hidden>Ver toda nuestra historia</button>
+      </div>
+      <div class="about-extra history-extra">
+        <article class="tile about-card">
+          <h3 class="info-head"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>¿Quién fue Generosa Ferreira?</h3>
+          <p>Doña Generosa de Jesús Ferreira nació en Palo Amarillo, Sabana Iglesia, el 12 de julio de 1910. Luchó toda su vida por el progreso de su pueblo, sobre todo por la educación de niños y jóvenes: recibía en su casa a los maestros que venían de fuera, pidió obras a los gobiernos y en 1976 trajo a las Hermanas de la Caridad del Cardenal Sancha. Falleció el 30 de julio de 2005. La escuela lleva su nombre en su honor.</p>
+          <blockquote class="quote"><p>El pueblo debe ser educado para lograr su desarrollo y bienestar.</p><footer>Doña Generosa Ferreira</footer></blockquote>
+        </article>
+        <article class="tile about-card">
+          <h3 class="info-head"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg></span>Nuestro escudo</h3>
+          <p>Es el escudo del Cardenal Ciriaco María Sancha, fundador de la congregación, y lo comparten todas las escuelas sanchinas.</p>
+          <ul class="crest">
+            <li><b>El león</b> representa el apellido Sancha.</li>
+            <li><b>El árbol</b>, el apellido Hervás.</li>
+            <li><b>La cruz</b>, la que recibió Sancha de la Orden de Carlos III.</li>
+            <li><b>La franja de plata</b>, la caridad que debe caracterizar nuestro servicio.</li>
+            <li><b>Las ramas de palma</b>, su lema: «Amor y sacrificio por Cristo y la humanidad».</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>

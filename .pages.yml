@@ -203,6 +203,55 @@ content:
               media: documentos
               extensions: [pdf, doc, docx]
 
+  # Página "Nuestro equipo" (/equipo/). Solo nombre, grado o cargo y asignaturas.
+  - name: equipo
+    label: Nuestro equipo
+    type: file
+    path: _data/equipo.yml
+    format: yaml
+    fields:
+      - name: ano_escolar
+        label: Año escolar
+        description: Por ejemplo, "2026-2027". Aparece debajo del título.
+        type: string
+        options:
+          maxlength: 20
+      - name: personas
+        label: Personas
+        description: Nunca pongas cédula, teléfono, correo ni dirección. Aparecen en el orden de esta lista, dentro de su grupo.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{nombre}: {grado}'
+        fields:
+          - name: nombre
+            label: Nombre
+            type: string
+            required: true
+            options:
+              maxlength: 80
+          - name: grupo
+            label: Grupo
+            type: select
+            required: true
+            default: Nivel Primario
+            options:
+              values: [Equipo de gestión, Nivel Inicial, Nivel Primario, Docentes de área y apoyo]
+          - name: grado
+            label: Grado o cargo
+            description: Por ejemplo, "3.º B", "Kínder A" o "Coordinadora del Primer Ciclo".
+            type: string
+            options:
+              maxlength: 80
+          - name: asignaturas
+            label: Asignaturas que imparte
+            description: Una por línea. Si da la asignatura en otros grados, ponlos entre paréntesis, por ejemplo "Matemática (5.º y 6.º)".
+            type: string
+            list: true
+            options:
+              maxlength: 90
+
   # Aviso urgente que aparece arriba de todas las páginas, por ejemplo "No hay clases el lunes".
   - name: aviso
     label: Aviso urgente

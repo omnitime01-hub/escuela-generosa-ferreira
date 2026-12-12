@@ -149,16 +149,22 @@ Al pasar el ratón el fondo se oscurece. Con el foco aparece un anillo de 3 px. 
 
 **Página para familias.** Una cuadrícula de bloques blancos con sombra suave, uno por tema, cada uno con su ícono en un cuadro `--azul-100`. El bloque "¿Tienes dudas?" va en `--azul-100` con el ícono en blanco. Los temas sin datos no se muestran.
 
-**Orden de la portada.** Presentación, Novedades, Niveles, Nosotros (misión, visión y valores), Inclusión, Historia, Galería, Cómo inscribirse y Contacto. Contacto va al final, justo antes del pie.
+**Página del equipo.** Bajo el título, píldoras para saltar a cada grupo. Cada grupo tiene su color: gestión en azul, Inicial en verde, Primaria en vino y docentes de área en oro (con texto `--n-900` para que se lea). El color aparece en el ícono del grupo, en el círculo con las iniciales, en la píldora del grado y en los puntos de las asignaturas. Las tarjetas son blancas, con `--r-box`, borde `--edge` y sombra suave, en una cuadrícula de 300 px mínimo. No llevan fotos.
+
+**Cifras, logros, Generosa Ferreira y escudo.** Tarjetas blancas de dos en dos desde 860 px, con un ícono en cuadro `--azul-100` junto al título. Las cifras van en cuadros `--azul-100` de 2 × 2 con el número grande en Bricolage. Las listas llevan un punto de color (oro en logros, azul en el escudo). La cita de Doña Generosa usa la misma cita con borde dorado de Inclusión, pero en azul oscuro sobre blanco.
+
+**Orden de la portada.** Presentación, Novedades, Niveles, Nosotros (misión, visión, valores, cifras, logros y enlace al equipo), Inclusión, Historia, Galería, Cómo inscribirse y Contacto. Contacto va al final, justo antes del pie.
 
 **Portada en el celular (menos de 720 px).** Para que no sea tan larga:
 - el bloque de ubicación de la presentación no se muestra (los datos están en Contacto);
 - las noticias se deslizan de lado, cada tarjeta al 84 % del ancho para que la siguiente se asome, con la foto de 140 px de alto y el resumen en tres líneas;
-- en Inclusión, los servicios y las cifras son más compactos, y las cifras van en dos columnas.
+- en Inclusión, los servicios y las cifras son más compactos, y las cifras van en dos columnas;
+- la Historia muestra los cuatro hitos más recientes y el botón "Ver toda nuestra historia" abre los demás (sin JavaScript se ven todos);
+- "¿Quién fue Generosa Ferreira?" y "Nuestro escudo" se deslizan de lado, cada tarjeta al 86 % del ancho.
 
 **Valores.** Ocho tarjetas blancas sueltas, separadas 12 px, con la sombra suave: dos columnas desde el celular y cuatro desde 980 px. En el celular el ícono es de 40 px y el texto más pequeño.
 
-**Menú.** Seis enlaces: Nosotros, Niveles, Familias, Noticias, Galería y Contacto, más el botón "Agendar visita". Historia e Inclusión siguen en la portada, debajo de Nosotros.
+**Menú.** Siete enlaces: Nosotros, Equipo, Niveles, Familias, Noticias, Galería y Contacto, más el botón "Agendar visita". Historia e Inclusión siguen en la portada, debajo de Nosotros.
 
 **Aviso urgente.** Franja `--vino-600` con texto blanco, arriba de la cabecera y en todas las páginas. Lleva una campana en `--oro-500`, la palabra "Aviso:" en negrita y, si hay, el enlace "Ver más".
 

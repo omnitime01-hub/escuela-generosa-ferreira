@@ -1,5 +1,11 @@
-horario_detalle: ""
-uniforme: ""
+horario_detalle: |
+  Los estudiantes deben llegar **a más tardar a las 7:50 a. m.** Entran al aula siempre acompañados de su maestra o maestro.
+uniforme: |
+  **Niñas:** blusa azul escolar, pantalón caqui, medias blancas o azules y zapatos negros cerrados, sin tacón. Adornos del pelo solo en blanco, azul o negro, y aretes pequeños. Sin maquillaje ni esmalte.
+
+  **Niños:** camisa azul clara por dentro del pantalón, pantalón caqui de corte clásico, correa negra y medias blancas o azules. Corte de pelo clásico y sin aretes.
+
+  **Educación Física:** pantalón largo azul marino con dos rayas blancas a los lados, camiseta blanca con el logo de la escuela y tenis blancos o negros, sin adornos.
 utiles: ""
 calendario: []
 documentos: []

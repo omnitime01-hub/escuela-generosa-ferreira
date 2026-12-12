@@ -376,9 +376,9 @@ main:focus{outline:none}
 .mark{position:relative;padding:0 0 var(--s-12)}
 .mark:last-child{padding-bottom:0}
 .mark::before{content:"";position:absolute;left:calc(-1 * var(--reach));top:.78rem;width:var(--reach);height:4px;border-radius:2px;background:var(--vino-600);transform-origin:left}
-.mark:nth-child(2)::before{background:var(--verde-700)}
-.mark:nth-child(3)::before{background:var(--azul-700)}
-.mark:nth-child(4)::before{background:var(--oro-500)}
+.mark:nth-child(4n+2)::before{background:var(--verde-700)}
+.mark:nth-child(4n+3)::before{background:var(--azul-700)}
+.mark:nth-child(4n+4)::before{background:var(--oro-500)}
 .mark .when{margin:0 0 var(--s-1);font-size:1.5rem;font-weight:800;line-height:1.2}
 .mark p{margin:0}
 .js .mark::before{transform:scaleX(0);transition:transform .7s var(--ease)}
@@ -525,9 +525,69 @@ main:focus{outline:none}
 .docs{display:grid;gap:var(--s-1);margin:0;padding:0;list-style:none}
 .docs a{display:flex;align-items:center;gap:var(--s-3);min-height:48px;font-weight:700;color:var(--primary)}
 .docs-ext{font-weight:400;color:var(--text-muted)}
+.checks{display:grid;gap:var(--s-3);margin:0;padding:0;list-style:none}
+.checks li{position:relative;padding-left:30px}
+.checks li::before{content:"";position:absolute;left:0;top:.2em;width:20px;height:20px;border-radius:50%;background:var(--verde-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F7A3B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+.scale dt{color:var(--n-900)}
 .info-help{background:var(--azul-100);border-color:transparent}
 .info-help .ico{background:var(--white)}
 .info-soon{margin:var(--s-6) 0 0}
+
+/* ---------- Nosotros e Historia: cifras, logros, Generosa Ferreira y escudo ---------- */
+.about-extra{display:grid;gap:var(--s-6);margin-top:var(--s-12);grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){.about-extra{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.about-card{display:flex;flex-direction:column;gap:var(--s-4);border:1px solid var(--edge)}
+.about-card p{margin:0}
+.about-note{color:var(--text-muted)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3);margin:0}
+.nums > div{padding:var(--s-4);border-radius:var(--r-in);background:var(--azul-100)}
+.nums dt{font-family:var(--font-display);font-weight:800;font-size:clamp(1.75rem,1.4rem + 1vw,2.25rem);line-height:1.1;color:var(--azul-900)}
+.nums dd{margin:var(--s-1) 0 0;font-size:var(--fs-small);color:var(--n-700)}
+.wins,.crest{display:grid;gap:var(--s-3);margin:0;padding:0;list-style:none}
+.wins li,.crest li{position:relative;padding-left:24px}
+.wins li::before,.crest li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--oro-500)}
+.crest li::before{background:var(--azul-700)}
+.about-card .quote{margin:0;color:var(--azul-900);font-size:1.25rem}
+.about-card .quote footer{margin-top:var(--s-2);font-family:var(--font-body);font-size:var(--fs-small);font-weight:700;color:var(--text-muted)}
+.history-extra{margin-top:var(--s-16)}
+.chart-more{display:none}
+@media (max-width:719px){
+  .chart.corta > .mark:nth-child(n+5){display:none}
+  .chart.corta > .mark:nth-child(4){padding-bottom:0}
+  .chart-more:not([hidden]){display:inline-flex;margin-top:var(--s-6);margin-left:calc(var(--ruler) + var(--reach))}
+  .history-extra{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;gap:var(--s-4);margin-left:calc(-1 * var(--gutter));margin-right:calc(-1 * var(--gutter));padding:0 var(--gutter) var(--s-3);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);overscroll-behavior-x:contain}
+  .history-extra > .about-card{scroll-snap-align:start}
+  .history-extra{margin-top:var(--s-12)}
+}
+
+/* ---------- Nuestro equipo ---------- */
+.team-jump{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-2)}
+.team-jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:var(--r-pill);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:var(--white);font-weight:700;text-decoration:none;transition:background var(--t)}
+.team-jump a:hover{background:rgba(255,255,255,.2)}
+.team-group{--g:var(--azul-700);--g-bg:var(--azul-100);scroll-margin-top:110px}
+.team-group + .team-group{margin-top:var(--s-16)}
+.g-inicial{--g:var(--verde-700);--g-bg:var(--verde-100)}
+.g-primario{--g:var(--vino-600);--g-bg:var(--vino-100)}
+.g-area{--g:var(--oro-600);--g-bg:var(--oro-100);--g-ink:var(--n-900)}
+.team-head{display:flex;align-items:flex-start;gap:var(--s-4);margin-bottom:var(--s-6)}
+.team-head .ico{background:var(--g-bg);color:var(--g-ink,var(--g))}
+.team-head h2{margin:0 0 var(--s-1);font-size:var(--fs-h2)}
+.team-head p{margin:0;color:var(--text-muted);max-width:60ch}
+.team{display:grid;gap:var(--s-4);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin:0;padding:0;list-style:none}
+.person{display:flex;align-items:flex-start;gap:var(--s-4);padding:var(--s-6);background:var(--surface);border:1px solid var(--edge);border-radius:var(--r-box);box-shadow:var(--shadow-soft)}
+.initials{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--g-bg);color:var(--g-ink,var(--g));font-family:var(--font-display);font-weight:800;font-size:1.125rem;letter-spacing:.02em}
+.person-body{min-width:0}
+.person h3{margin:0;font-size:var(--fs-h4);line-height:1.25;overflow-wrap:break-word}
+.person-role{display:inline-block;margin:var(--s-2) 0 0;padding:3px 12px;border-radius:var(--r-pill);background:var(--g-bg);color:var(--n-900);font-weight:700;font-size:var(--fs-small)}
+.subjects{display:grid;gap:4px;margin:var(--s-3) 0 0;padding:0;list-style:none;color:var(--text-muted);font-size:var(--fs-small)}
+.subjects li{position:relative;padding-left:16px}
+.subjects li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--g)}
+@media (max-width:519px){
+  .person{padding:var(--s-4)}
+  .initials{width:44px;height:44px;font-size:1rem}
+  .team-group + .team-group{margin-top:var(--s-12)}
+}
+.team-link{margin-top:var(--s-8)}
 
 /* ---------- Páginas de noticias ---------- */
 .page-head{padding-top:var(--s-6)}

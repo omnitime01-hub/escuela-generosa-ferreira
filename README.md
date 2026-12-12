@@ -47,11 +47,17 @@ Para avisos como "No hay clases el lunes", en Pages CMS abre **Aviso urgente**, 
 
 ## Información para familias
 
-La página `/familias/` muestra el horario, el uniforme, la lista de útiles, el calendario escolar y documentos para descargar. Se edita en Pages CMS, en **Información para familias**. Lo que quede vacío no se muestra. El horario general sale de `_config.yml`.
+La página `/familias/` muestra el horario, el uniforme, la lista de útiles, el calendario escolar y documentos para descargar. También trae dos bloques fijos tomados del Proyecto Educativo de Centro (PEC): los períodos de evaluación y la escala de calificaciones del MINERD, y lo que la escuela pide a las familias. Esos dos se cambian en `familias/index.html`. Se edita en Pages CMS, en **Información para familias**. Lo que quede vacío no se muestra. El horario general sale de `_config.yml`.
 
 Los documentos se guardan en `assets/documentos/` (PDF o Word). Nunca deben llevar datos personales de estudiantes o familias.
 
-## Teléfono, WhatsApp, correo y horario
+## Nuestro equipo
+
+La página `/equipo/` presenta a la directora, las coordinadoras, las psicólogas y los docentes, agrupados en Equipo de gestión, Nivel Inicial, Nivel Primario y Docentes de área y apoyo. De cada persona se muestra el nombre, el grado o cargo y las asignaturas que imparte, con sus iniciales en un círculo (sin fotos). Se edita en Pages CMS, en **Nuestro equipo**: al empezar cada año escolar, actualiza el año y cambia los grados y asignaturas. Nunca se publican cédulas, teléfonos, correos ni direcciones del personal.
+
+Los datos de 2026-2027 salen del PEC. Primero B y Segundo B no tenían docente asignado, así que no aparecen.
+
+
 
 Estos datos se cambian en `_config.yml`, en el bloque `contacto` (se puede editar desde GitHub con el lápiz). Lo que quede entre comillas vacías (`""`) no se muestra en el sitio.
 
@@ -64,7 +70,7 @@ El formulario "Agenda tu visita" envía por Formspree si hay `formulario`; si no
 
 `redes` tiene las direcciones de Facebook, Instagram, YouTube y TikTok de la escuela. Las que tengan dirección aparecen en el pie, bajo "Síguenos". Facebook aparece además junto a las Novedades de la portada ("Síguenos en Facebook") y en Contacto.
 
-`comienzos` es el texto de "Nuestros comienzos" en la Historia. Vacío, no se muestra.
+`comienzos` es el texto de "Nuestros comienzos" en la Historia, el último hito de la línea (1945). Vacío, no se muestra.
 
 Los cambios en `_config.yml` tardan uno o dos minutos en verse en el sitio.
 
@@ -82,8 +88,10 @@ Los cambios en `_config.yml` tardan uno o dos minutos en verse en el sitio.
 - El botón flotante de WhatsApp se oculta mientras se ve otro botón de WhatsApp (formulario, Contacto, "¿Tienes dudas?", "Comparte esta noticia") o el pie (`assets/js/sitio.js`).
 - `familias/index.html`: página para familias. Sus datos están en `_data/familias.yml`, que edita Pages CMS (guarda solo los campos declarados en `.pages.yml`; si se agrega un campo al archivo, hay que declararlo también allí).
 - La foto de la portada es `assets/img/entrada.jpg`, la entrada de la escuela, sin personas. La vista aérea de la Historia es `assets/img/vista-aerea.jpg`.
+- `equipo/index.html`: página del equipo. Sus datos están en `_data/equipo.yml` (`ano_escolar` y la lista `personas`, cada una con `nombre`, `grupo`, `grado` y `asignaturas`). El `grupo` debe ser exactamente uno de los cuatro de la página; si no, la persona no aparece.
+- La portada tiene datos del PEC: en Nosotros, "La escuela en cifras" y "Logros recientes"; en la Historia, los hitos de 1976 a 2026, "¿Quién fue Generosa Ferreira?" y "Nuestro escudo". Se cambian en `index.html`.
 - `privacidad/index.html`: qué datos recibe la escuela por el sitio y cómo pedir que se borren. Si se agrega un servicio nuevo (por ejemplo, estadísticas de visitas), hay que nombrarlo ahí.
 - `404.html`: la página que se ve cuando un enlace no existe.
 - El mapa de Google de Contacto se carga solo al pulsar "Mostrar el mapa" (`assets/js/sitio.js`). Sin JavaScript, el bloque enlaza a Google Maps.
-- `.pages.yml`: formularios de Pages CMS (noticias y galería) y sus dos carpetas de fotos.
+- `.pages.yml`: formularios de Pages CMS (noticias, galería, familias, equipo y aviso urgente) y sus carpetas de archivos.
 - Si se conecta un dominio propio: en `_config.yml` cambiar `url` y dejar `baseurl: ""`, y en `.pages.yml` quitar `/escuela-generosa-ferreira` de los dos `output`. Las fotos ya publicadas guardan la ruta antigua, así que también hay que corregirla en `_posts/` y `_galeria/`.

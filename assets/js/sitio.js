@@ -12,6 +12,20 @@
     }
   }
 
+  // Historia en el celular: se ven los hitos más recientes y un botón abre los demás
+  var linea=document.getElementById('linea-historia');
+  var verMas=document.querySelector('.chart-more');
+  if(linea&&verMas&&linea.children.length>4){
+    linea.classList.add('corta');
+    verMas.hidden=false;
+    verMas.addEventListener('click',function(){
+      linea.classList.remove('corta');
+      verMas.hidden=true;
+      var siguiente=linea.children[4];
+      if(siguiente){ siguiente.setAttribute('tabindex','-1'); siguiente.focus({preventScroll:true}); }
+    });
+  }
+
   // Aviso urgente: deja de mostrarse después de su fecha, aunque el sitio no se haya vuelto a publicar
   var aviso=document.querySelector('.aviso-urgente[data-hasta]');
   if(aviso){

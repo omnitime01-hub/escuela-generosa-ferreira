@@ -1,0 +1,132 @@
+# Página "Nuestro equipo" (/equipo/). Se edita desde Pages CMS.
+# Solo nombre, grado o cargo y asignaturas: nunca cédula, teléfono, correo ni dirección.
+# Datos tomados del Proyecto Educativo de Centro (PEC) 2026-2027.
+ano_escolar: "2026-2027"
+personas:
+  # ---------- Equipo de gestión ----------
+  - nombre: Alexandra Tavares Canela
+    grupo: Equipo de gestión
+    grado: Directora
+    asignaturas: []
+  - nombre: Esnilda Leonarda Vargas Castillo
+    grupo: Equipo de gestión
+    grado: Coordinadora del Nivel Inicial
+    asignaturas: []
+  - nombre: Yohanny Verenice Rodríguez Rodríguez
+    grupo: Equipo de gestión
+    grado: Coordinadora del Primer Ciclo
+    asignaturas: []
+  - nombre: Daybeli Adames García
+    grupo: Equipo de gestión
+    grado: Coordinadora del Segundo Ciclo
+    asignaturas: []
+  - nombre: Dayra Esther Evangelista Vásquez
+    grupo: Equipo de gestión
+    grado: Psicóloga
+    asignaturas: [Orientación y psicología, Aula Específica]
+  - nombre: Luisa Francisca Tavárez Ramírez
+    grupo: Equipo de gestión
+    grado: Psicóloga
+    asignaturas: [Orientación y psicología]
+
+  # ---------- Nivel Inicial ----------
+  - nombre: Ginnia Maribel Bustamante Guzmán
+    grupo: Nivel Inicial
+    grado: Prekínder A
+    asignaturas: [Todas las áreas del Nivel Inicial]
+  - nombre: Fermina Vargas Lizardo
+    grupo: Nivel Inicial
+    grado: Prekínder B
+    asignaturas: [Todas las áreas del Nivel Inicial]
+  - nombre: Esther Altagracia Henríquez
+    grupo: Nivel Inicial
+    grado: Kínder A
+    asignaturas: [Todas las áreas del Nivel Inicial]
+  - nombre: Anayris María Aquino Jerez
+    grupo: Nivel Inicial
+    grado: Kínder B
+    asignaturas: [Todas las áreas del Nivel Inicial]
+  - nombre: Yvelise del Carmen Estévez Vargas
+    grupo: Nivel Inicial
+    grado: Preprimario A
+    asignaturas: [Todas las áreas del Nivel Inicial]
+  - nombre: Vanessa Martínez
+    grupo: Nivel Inicial
+    grado: Preprimario B
+    asignaturas: [Todas las áreas del Nivel Inicial]
+  - nombre: Josefina de Jesús Pérez Santos
+    grupo: Nivel Inicial
+    grado: Aula Específica del Nivel Inicial
+    asignaturas: [Atención a la diversidad]
+
+  # ---------- Nivel Primario ----------
+  - nombre: Noemí Leticia Espinal López
+    grupo: Nivel Primario
+    grado: 1.º A
+    asignaturas: [Lengua Española, Matemática, Ciencias Sociales, Ciencias de la Naturaleza]
+  - nombre: Yanela Milagros Almonte Rosario
+    grupo: Nivel Primario
+    grado: 2.º A
+    asignaturas: [Lengua Española, Matemática, Ciencias Sociales, Ciencias de la Naturaleza]
+  - nombre: Evangelina del Carmen Tejada Muñoz
+    grupo: Nivel Primario
+    grado: 3.º A
+    asignaturas: [Lengua Española, Matemática, Ciencias Sociales, Ciencias de la Naturaleza]
+  - nombre: Stefhani Mariel Aquino Peralta
+    grupo: Nivel Primario
+    grado: 3.º B
+    asignaturas: [Lengua Española, Matemática, Ciencias Sociales, Ciencias de la Naturaleza]
+  - nombre: Dany Antonio Almonte
+    grupo: Nivel Primario
+    grado: 3.º C
+    asignaturas: [Lengua Española, Matemática, Ciencias Sociales, Ciencias de la Naturaleza]
+  - nombre: Solenny Grullón de los Santos
+    grupo: Nivel Primario
+    grado: 4.º A
+    asignaturas: [Lengua Española, Ciencias de la Naturaleza, Formación Humana y Religiosa (4.º A, 5.º y 6.º)]
+  - nombre: Josefina Altagracia Pérez García
+    grupo: Nivel Primario
+    grado: 4.º B
+    asignaturas: [Lengua Española, Ciencias Sociales (4.º A y B), Ciencias de la Naturaleza, Formación Humana y Religiosa, Educación Artística]
+  - nombre: Amiris Antonio Espinal Espinal
+    grupo: Nivel Primario
+    grado: 5.º A
+    asignaturas: [Ciencias de la Naturaleza (5.º y 6.º)]
+  - nombre: Rafaelina Rosa Fajardo
+    grupo: Nivel Primario
+    grado: 5.º B
+    asignaturas: [Matemática (4.º A y B), Ciencias Sociales (5.º A y B)]
+  - nombre: Eridania Antonia Fernández Veras
+    grupo: Nivel Primario
+    grado: 6.º A
+    asignaturas: [Lengua Española (5.º y 6.º)]
+  - nombre: Cristhian de Jesús Díaz Camacho
+    grupo: Nivel Primario
+    grado: 6.º B
+    asignaturas: [Matemática (5.º y 6.º)]
+
+  # ---------- Docentes de área y apoyo ----------
+  - nombre: Milady Torres Peña
+    grupo: Docentes de área y apoyo
+    grado: Primer Ciclo e Inicial
+    asignaturas: [Formación Humana y Religiosa (1.º a 3.º), Educación Artística (Inicial, 1.º y 2.º)]
+  - nombre: Marcia Cristina Rodríguez
+    grupo: Docentes de área y apoyo
+    grado: Primaria
+    asignaturas: [Educación Artística (3.º, 5.º y 6.º), Ciencias Sociales (6.º)]
+  - nombre: Odalis de Jesús Espinal Fernández
+    grupo: Docentes de área y apoyo
+    grado: Inicial y Primaria
+    asignaturas: [Educación Física]
+  - nombre: Luzdelki Aybar de Hernández
+    grupo: Docentes de área y apoyo
+    grado: Segundo Ciclo
+    asignaturas: [Inglés (4.º a 6.º)]
+  - nombre: Vagner Omar Vásquez Vásquez
+    grupo: Docentes de área y apoyo
+    grado: Monitor de música (3.º a 6.º)
+    asignaturas: [Música]
+  - nombre: Nancy Flores de Castillo
+    grupo: Docentes de área y apoyo
+    grado: Aula de Apoyo del Segundo Ciclo
+    asignaturas: [Acompañamiento personalizado]

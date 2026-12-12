@@ -142,6 +142,7 @@
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="{{ inicio }}#nosotros">Nosotros</a>
+      <a href="{{ '/equipo/' | relative_url }}"{% if page.url contains '/equipo/' %} aria-current="page"{% endif %}>Equipo</a>
       <a href="{{ inicio }}#niveles">Niveles</a>
       <a href="{{ '/familias/' | relative_url }}"{% if page.url contains '/familias/' %} aria-current="page"{% endif %}>Familias</a>
       <a href="{{ '/noticias/' | relative_url }}"{% if page.url contains '/noticias/' %} aria-current="page"{% endif %}>Noticias</a>
@@ -153,6 +154,7 @@
       <summary><svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg><span class="menu-label">Menú</span></summary>
       <nav aria-label="Principal móvil">
         <a href="{{ inicio }}#nosotros">Nosotros</a>
+        <a href="{{ '/equipo/' | relative_url }}"{% if page.url contains '/equipo/' %} aria-current="page"{% endif %}>Equipo</a>
         <a href="{{ inicio }}#niveles">Niveles</a>
         <a href="{{ '/familias/' | relative_url }}"{% if page.url contains '/familias/' %} aria-current="page"{% endif %}>Familias</a>
         <a href="{{ '/noticias/' | relative_url }}"{% if page.url contains '/noticias/' %} aria-current="page"{% endif %}>Noticias</a>
@@ -186,6 +188,7 @@
       <ul>
         <li><a href="{{ inicio }}#niveles">Niveles</a></li>
         <li><a href="{{ inicio }}#nosotros">Nosotros</a></li>
+        <li><a href="{{ '/equipo/' | relative_url }}">Nuestro equipo</a></li>
         <li><a href="{{ inicio }}#inclusion">Inclusión</a></li>
         <li><a href="{{ inicio }}#historia">Historia</a></li>
         <li><a href="{{ '/familias/' | relative_url }}">Información para familias</a></li>

@@ -1,0 +1,80 @@
+---
+layout: default
+title: Nuestro equipo
+description: Directora, coordinadoras, psicólogas y docentes de la Escuela Generosa Ferreira, con el grado que tiene a cargo cada uno y las asignaturas que imparte.
+---
+{%- assign eq = site.data.equipo %}
+{%- assign personas = eq.personas | where_exp: "p", "p.nombre" %}
+{%- assign ano = eq.ano_escolar | strip %}
+{%- capture grupos %}Equipo de gestión|gestion|i-landmark|Dirigen y acompañan el trabajo de toda la escuela.;Nivel Inicial|inicial|i-sprout|Cada grado tiene una maestra que trabaja todas las áreas.;Nivel Primario|primario|i-book|La maestra o el maestro titular de cada grado y las asignaturas que imparte.;Docentes de área y apoyo|area|i-users|Imparten una asignatura en varios grados o dan apoyo especializado.{% endcapture %}
+{%- assign grupos = grupos | split: ";" %}
+<section class="page-head">
+  <div class="wrap">
+    <div class="tile tile-brand page-intro">
+      <h1>Nuestro equipo</h1>
+      <p class="lead">Las personas que acompañan a tus hijos cada día{% if ano != "" %}, en el año escolar {{ ano }}{% endif %}.</p>
+      {%- if personas.size > 0 %}
+      <nav class="team-jump" aria-label="Partes de esta página">
+        {%- for g in grupos %}
+        {%- assign gp = g | split: "|" %}
+        {%- assign del_grupo = personas | where: "grupo", gp[0] %}
+        {%- if del_grupo.size > 0 %}
+        <a href="#{{ gp[1] }}">{{ gp[0] }}</a>
+        {%- endif %}
+        {%- endfor %}
+      </nav>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section team-page">
+  <div class="wrap">
+    {%- if personas.size == 0 %}
+    <p class="empty">Muy pronto presentaremos aquí a nuestro equipo.</p>
+    {%- endif %}
+    {%- for g in grupos %}
+    {%- assign gp = g | split: "|" %}
+    {%- assign del_grupo = personas | where: "grupo", gp[0] %}
+    {%- if del_grupo.size > 0 %}
+    <section class="team-group g-{{ gp[1] }}" id="{{ gp[1] }}" aria-labelledby="t-{{ gp[1] }}">
+      <header class="team-head">
+        <span class="ico"><svg class="icon" aria-hidden="true"><use href="#{{ gp[2] }}"/></svg></span>
+        <div>
+          <h2 id="t-{{ gp[1] }}">{{ gp[0] }}</h2>
+          <p>{{ gp[3] }}</p>
+        </div>
+      </header>
+      <ul class="team">
+        {%- for p in del_grupo %}
+        {%- assign partes = p.nombre | strip | split: " " %}
+        {%- assign nombres = "" | split: "" %}
+        {%- for w in partes %}
+        {%- assign wl = w | downcase %}
+        {%- unless wl == "de" or wl == "del" or wl == "la" or wl == "los" or wl == "las" %}{% assign nombres = nombres | push: w %}{% endunless %}
+        {%- endfor %}
+        {%- if nombres.size >= 4 %}{% assign segunda = nombres[2] %}{% else %}{% assign segunda = nombres[1] %}{% endif %}
+        {%- assign asig = p.asignaturas | compact %}
+        <li class="person">
+          <span class="initials" aria-hidden="true">{{ nombres[0] | slice: 0 }}{{ segunda | slice: 0 }}</span>
+          <div class="person-body">
+            <h3>{{ p.nombre | escape }}</h3>
+            {%- if p.grado and p.grado != "" %}
+            <p class="person-role">{{ p.grado | escape }}</p>
+            {%- endif %}
+            {%- if asig.size > 0 %}
+            <ul class="subjects" aria-label="Asignaturas">
+              {%- for a in asig %}
+              <li>{{ a | escape }}</li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+</section>

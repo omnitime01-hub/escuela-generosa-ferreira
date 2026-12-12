@@ -34,7 +34,7 @@ redes:
   tiktok: ""
 
 # Texto de "Nuestros comienzos" en la Historia. Vacío: no se muestra.
-comienzos: ""
+comienzos: "La escuela nace en 1945 como Escuela Rural Básica de Sabana Iglesia, con maestros que venían de Santiago y Montecristi y se quedaban en casas del pueblo durante la semana. Pronto se les unieron jóvenes de la comunidad para apoyar la labor."
 markdown: kramdown
 permalink: /noticias/:year/:month/:day/:title/
 
